@@ -67,6 +67,9 @@ a { color: inherit; }
 .project-image-lumina img { mix-blend-mode: screen; object-fit: contain; padding: 5%; }
 .project-image-lume { background: #ead1d1; }
 .project-image-lume img { object-position: center 35%; }
+.project-card-supadupa { grid-column: 1 / -1; justify-self: center; }
+.project-image-supadupa { background: #f2e6d8; }
+.project-image-supadupa img { object-position: center top; }
 .project-image-vpet { align-items: center; background: radial-gradient(circle at 50% 42%,#172535,#050a11 72%); display: flex; justify-content: center; padding: 8%; }
 .vpet-screen { align-items: center; background: #07131c; border: 2px solid #6ef0ff; box-shadow: 0 0 0 8px #0c1924,0 0 42px rgba(110,240,255,.2),inset 0 0 28px rgba(110,240,255,.08); display: grid; grid-template-columns: 1fr auto 1fr; height: 82%; justify-items: center; max-width: 350px; position: relative; transition: box-shadow .35s; width: 92%; }
 .vpet-screen::before,.vpet-screen::after { background: #9bff50; content: ''; height: 7px; position: absolute; width: 7px; }

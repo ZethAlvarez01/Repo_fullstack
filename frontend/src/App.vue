@@ -6,6 +6,7 @@ import Whatsapp from './components/Whatsapp.vue'
 import luminaImage from './assets/projects/lumina-ribbon.png'
 import pulseImage from './assets/projects/pulse-race.png'
 import lumeImage from './assets/projects/lume-beauty.png'
+import supadupaImage from './assets/projects/supadupa-soap.png'
 
 const pointerX = ref(0)
 const pointerY = ref(0)
@@ -152,6 +153,20 @@ onBeforeUnmount(() => {
             <h3>DIGIMON ALPHA</h3>
             <p>Batallas reales entre V-Pets y rivales web mediante Beta Link, WebUSB y protocolos de distintas familias.</p>
             <div><small>VUE · WEBUSB · FASTAPI</small><b aria-hidden="true">→</b></div>
+          </div>
+        </a>
+
+        <a id="supadupa" class="project-card project-card-supadupa reveal" href="/supadupa.html">
+          <div class="project-image project-image-supadupa">
+            <img :src="supadupaImage" alt="Vista previa del proyecto SupaDupa Soap">
+            <span class="pixel-cluster top-left" aria-hidden="true" />
+            <span class="pixel-cluster bottom-right" aria-hidden="true" />
+          </div>
+          <div class="project-copy">
+            <span>05 / PRODUCTO ESCOLAR</span>
+            <h3>SUPADUPA SOAP</h3>
+            <p>Una experiencia de marca para un jabón termocrómico con empaque plantable, instructivo y compra simulada.</p>
+            <div><small>VUE · IDENTIDAD · E-COMMERCE</small><b aria-hidden="true">→</b></div>
           </div>
         </a>
       </div>

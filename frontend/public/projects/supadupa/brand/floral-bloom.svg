@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 250" role="img" aria-labelledby="title desc">
+  <title id="title">Flor lineal SupaDupa</title>
+  <desc id="desc">Flor decorativa aislada con trazo color terracota.</desc>
+  <g transform="translate(130 127)" fill="#f8e6d7" fill-opacity="0.32" stroke="#a46c60" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 0C-25-18-48-55-36-86-22-120 21-111 28-82 36-51 17-21 0 0Z" />
+    <path d="M2 1C22-28 52-50 83-40 116-30 111 13 83 25 54 38 22 20 2 1Z" />
+    <path d="M1 3C35 10 64 34 64 66 64 99 21 107 3 83-15 59-10 24 1 3Z" />
+    <path d="M-2 3C-8 35-29 67-61 71-95 75-109 34-88 12-68-10-29-9-2 3Z" />
+    <path d="M-3 0C-34 10-69 1-82-27-97-58-62-83-35-68-9-55 2-23-3 0Z" />
+    <circle cx="0" cy="1" r="19" fill="#f6b6b2" fill-opacity="0.28" />
+    <path d="M-10-7c7 4 14 4 21 0M-11 4c7-4 15-4 23 0M-5 12c4-5 8-8 12-11" fill="none" stroke-width="2.5" />
+    <path d="M4-1c20-12 39-22 58-27M50-33l14 5-7 13" fill="none" stroke-width="3" />
+  </g>
+</svg>
