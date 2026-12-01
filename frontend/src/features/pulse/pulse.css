@@ -1,0 +1,266 @@
+/* Hallmark · shape: Race course (the page is run as one course: start, the city, speed, the calendar, the beat, the finish line) · genre: atmospheric · theme: brand · redesign: full · job: hire, the challenge brief at the finish and in the bar
+ * paper: oklch(14.7% 0.006 124), Pulse's night black · accent: oklch(92.9% 0.227 124), Pulse's lime #c9ff18 kept by request · display: Barlow Condensed (brand) · body: Manrope (brand) · hero: Poster, the night start line full-bleed with the sprinter breaking out of it as you scroll · nav: a bar with the wordmark and one action, no menu · footer: colophon line · imagery: the brand's 6 photographs, no stand-ins · signature: the lime pulse line that draws itself through the four beats of the method · finish-review: subagent · 7 findings · 7 resolved
+ * axes: dark/display-condensed/chromatic-lime · posture: committed (lime carries the ticker, the method beats and the whole finish field by the owner's request) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R3 V5 · weakest: R, the owner asked for motion everywhere; every motion is tied to scroll or load, none loops past the ticker, and all of it stops under reduced motion */
+/* Hallmark · waive 38iii · the rotating verb in the lime is Pulse's own signature line, once, in the hero · the owner asked to keep the yellow highlights */
+/* Hallmark · answered F8 · the owner asked for motion everywhere; each scroll pattern belongs to one section and all sit behind @supports and reduced motion */
+/* Hallmark · waive 83 · the event photographs are Pulse's own brand pictures and the three discipline panels share one pinned screen · a sports producer sells the atmosphere of its events */
+/* Hallmark · waive 59 · every seam on this page is a change of ground (photo, lime, black, blue, chalk) so bands meet edge to edge · a race-course page separates its stretches by colour, not gaps */
+/* Hallmark · dismissed 18 · the ticker runs only under .is-running, which the script drops on hover, focus, off screen and with the Pausar cinta button */
+/* Hallmark · dismissed 23 · the posture is committed by the owner's request to keep the lime; the hero verb, the agenda wipe and the finish field are the brand's yellow highlights */
+/* Hallmark · dropped "01 / NUESTRA ENERGÍA", "03 / ARCHIVO EN MOVIMIENTO", "04 / PRÓXIMAS SALIDAS", "05 / NUESTRO MÉTODO", "PRÓXIMA SALIDA", "SCROLL PARA ARRANCAR" and the "01 / 03" counters · 54 and 66 name them and the owner asked to remove the decorations over the titles */
+/* Hallmark · dropped the 360°, 01 and ∞ figure row and "ESTRATEGIA → PRODUCCIÓN → META" · 46a doubts the figures and 63 names the arrow string; the method section says the same in four beats */
+/* Hallmark · dropped the Experiencias, Agenda, Método and Contacto menu and its toggle · the owner asked to remove the menus; the bar keeps one action and the page reads as one course */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Manrope:wght@400;700&display=swap");
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root { --pad-x: max(var(--gutter), calc((100% - var(--container)) / 2)); --tracking-display: -0.01em; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+h1, h2, h3 { font-weight: 800; text-transform: uppercase; letter-spacing: var(--tracking-display); line-height: 1; }
+h2 { max-width: none; } h3 { max-width: none; }
+
+/* Controls */
+.pill { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 52px; padding: 0 var(--space-lg); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 700 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.pill > svg { transition: transform var(--dur-short) var(--ease-out); }
+.pill:hover { background: var(--color-accent-deep); }
+.pill:hover > svg { transform: translateY(3px); }
+.pill:active { transform: translateY(1px); }
+.pill:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+.pill--small { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+.pill--ink { background: var(--color-accent-ink); color: var(--color-accent); }
+.pill--ink:hover { background: var(--color-paper-3); }
+.pill--ink:focus-visible { outline-color: var(--color-accent-ink); }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: 700 var(--text-md)/1 var(--font-body); text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--color-accent); text-underline-offset: 0.25em; transition: color var(--dur-short) var(--ease-out); }
+.text-link:hover { color: var(--color-accent); }
+.text-link:active { opacity: 0.75; }
+.text-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); }
+.skip:focus-visible { top: var(--space-md); }
+
+/* The bar: wordmark and one action */
+.bar { position: fixed; top: 0; left: 0; right: 0; z-index: var(--z-sticky-nav); display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); height: var(--nav-h); padding-inline: var(--pad-x); background: var(--color-paper); }
+.bar__logo, .foot__mark { color: var(--color-ink); font: 800 var(--text-xl)/1 var(--font-display); text-decoration: none; border-radius: 2px; }
+.bar__logo > span, .foot__mark > span { margin-inline: var(--space-2xs); color: var(--color-accent); }
+.bar__logo:hover { color: var(--color-accent); }
+.bar__logo:active { opacity: 0.75; }
+.bar__logo:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.spine { display: none; }
+
+/* Hero: the start line */
+.hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: 100svh; padding: calc(var(--nav-h) + var(--space-2xl)) var(--pad-x) var(--space-3xl); overflow: clip; }
+.hero__media { position: absolute; inset: 0; z-index: -3; }
+.hero__photo { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; animation: photo-settle 1.8s var(--ease-out) both; }
+.hero__shade { position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, var(--color-scrim) 0%, transparent 72%), linear-gradient(0deg, var(--color-scrim) 0%, transparent 55%); }
+.hero__runner-track { position: absolute; right: -4%; bottom: 4%; z-index: -1; width: min(58%, 940px); pointer-events: none; }
+.hero__runner { width: 100%; mix-blend-mode: lighten; animation: runner-in 1.4s var(--ease-out) 0.3s both; }
+.hero__content { display: grid; gap: var(--space-lg); justify-items: start; }
+.hero__title { display: grid; margin: 0; }
+.hero__lead { font-size: clamp(1.75rem, 3vw, 3rem); animation: rise 0.8s var(--ease-out) 0.15s both; }
+.hero__mask { display: block; overflow: clip; padding-bottom: 0.04em; }
+.hero__word { display: block; color: var(--color-accent); font-size: clamp(5rem, 14.5vw, 14rem); line-height: 0.88; white-space: nowrap; }
+.hero__line { color: var(--color-ink-2); font-size: var(--text-lead); animation: rise 0.8s var(--ease-out) 0.45s both; }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); animation: rise 0.8s var(--ease-out) 0.6s both; }
+.js .word-enter-active, .js .word-leave-active { transition: transform 0.42s var(--ease-out), opacity 0.42s var(--ease-out); }
+.js .word-enter-from { transform: translateY(100%); opacity: 0; }
+.js .word-leave-to { transform: translateY(-100%); opacity: 0; }
+
+/* Ticker: two lanes crossing, with a pause */
+.ticker { position: relative; padding-block: var(--space-2xl) var(--space-3xl); overflow: clip; }
+.ticker__lane { margin-inline: calc(-1 * var(--space-2xl)); padding-block: var(--space-sm); white-space: nowrap; }
+.ticker__lane--lime { position: relative; z-index: 2; background: var(--color-accent); color: var(--color-accent-ink); transform: rotate(-2deg); }
+.ticker__lane--dark { margin-top: var(--space-2xl); background: var(--color-paper-3); color: var(--color-ink); transform: rotate(1.5deg); }
+.ticker__track { display: inline-flex; gap: var(--space-lg); font: 800 clamp(1.75rem, 3.2vw, 3rem)/1 var(--font-display); text-transform: uppercase; animation: ticker-run 30s linear infinite; animation-play-state: paused; }
+.ticker__track > span { display: inline-flex; align-items: center; gap: var(--space-lg); }
+.ticker__track i { font-size: 0.45em; font-style: normal; }
+.ticker__track--reverse { animation-direction: reverse; }
+.ticker.is-running .ticker__track { animation-play-state: running; }
+.ticker__toggle { position: absolute; right: var(--pad-x); bottom: var(--space-md); min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink-2); font: 400 var(--text-sm)/1 var(--font-body); white-space: nowrap; cursor: pointer; transition: color var(--dur-short) var(--ease-out); }
+.ticker__toggle:hover { color: var(--color-ink); }
+.ticker__toggle:active { opacity: 0.75; }
+.ticker__toggle:disabled { opacity: 0.55; cursor: not-allowed; }
+.ticker__toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+/* Intro: the statement, word by word */
+.intro { display: grid; gap: var(--space-xl); padding: var(--section-gap-s) var(--pad-x) var(--section-gap); }
+.intro__head { font-size: clamp(3.5rem, 8.5vw, 8.5rem); }
+.intro__line { display: block; }
+.intro__line > span { display: inline-block; }
+.intro__copy { justify-self: end; max-width: 46ch; color: var(--color-ink-2); font-size: var(--text-lead); }
+
+/* Chapter: three disciplines, wiped in over one pinned screen */
+.chapter { position: relative; }
+.chapter__title { padding: 0 var(--pad-x) var(--space-2xl); font-size: clamp(3rem, 6vw, 6rem); max-width: 24ch; }
+.panel { position: relative; isolation: isolate; display: grid; align-items: end; min-height: 100svh; padding: var(--space-3xl) var(--pad-x); overflow: clip; }
+.panel__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.panel--1 .panel__photo { object-position: 30% 100%; scale: 1.45; transform-origin: 30% 100%; }
+.panel__scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--color-scrim) 0%, transparent 70%), linear-gradient(160deg, var(--color-scrim) 0%, transparent 50%); }
+.panel__copy { display: grid; gap: var(--space-md); max-width: 40rem; }
+.panel__name { font-size: clamp(5rem, 15vw, 15rem); line-height: 0.9; white-space: nowrap; }
+.panel__text { color: var(--color-ink); font-size: var(--text-lead); max-width: 46ch; }
+.panel__edition { color: var(--color-ink-2); }
+.panel__edition strong { color: var(--color-accent); font-weight: 700; }
+.chapter__note { padding: var(--space-lg) var(--pad-x) 0; color: var(--color-muted); font-size: var(--text-sm); }
+
+/* Speed: the blue band */
+.speed { position: relative; isolation: isolate; display: grid; align-content: center; gap: var(--space-xl); min-height: 100svh; padding: var(--section-gap-s) var(--pad-x); background: var(--color-surge); color: var(--color-surge-ink); overflow: clip; }
+.speed__lines i { position: absolute; left: 0; z-index: -1; width: 38%; height: 2px; background: var(--color-surge-line); }
+.speed__lines i:nth-child(1) { top: 14%; } .speed__lines i:nth-child(2) { top: 28%; left: 30%; } .speed__lines i:nth-child(3) { top: 46%; left: 55%; }
+.speed__lines i:nth-child(4) { top: 63%; left: 12%; } .speed__lines i:nth-child(5) { top: 78%; left: 48%; } .speed__lines i:nth-child(6) { top: 90%; left: 70%; }
+.speed__title { position: relative; z-index: 2; display: grid; font-size: clamp(5rem, 16vw, 16rem); color: var(--color-surge-ink); }
+.speed__word { display: block; line-height: 0.88; white-space: nowrap; }
+.speed__word--b { padding-left: 12%; }
+.speed__word--c { justify-self: end; }
+.speed__cyclist { position: absolute; right: -4%; bottom: 0; z-index: 1; width: min(62%, 980px); mix-blend-mode: screen; }
+.speed__line { position: relative; z-index: 2; font: 700 var(--text-xl)/1.2 var(--font-body); }
+
+/* Agenda: the calendar on chalk */
+.agenda { padding: var(--section-gap) var(--pad-x); background: var(--color-chalk); color: var(--color-chalk-ink); }
+.agenda__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-md) var(--space-xl); margin-bottom: var(--space-2xl); }
+.agenda__head h2 { font-size: clamp(3.5rem, 8vw, 8rem); }
+.agenda__head p { color: var(--color-chalk-muted); }
+.agenda__list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--color-chalk-ink); }
+.race { position: relative; isolation: isolate; display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-xl); padding: var(--space-xl) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-chalk-rule); color: var(--color-chalk-ink); text-decoration: none; overflow: clip; }
+.race::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-accent); transform: scaleX(0); transform-origin: left center; transition: transform 0.55s var(--ease-out); }
+.race:hover::before { transform: scaleX(1); }
+.race:active::before { transform: scaleX(1); opacity: 0.85; }
+.race:focus-visible { outline: 3px solid var(--color-chalk-ink); outline-offset: -3px; }
+.race__date { display: grid; }
+.race__date b { font: 800 clamp(3.5rem, 6vw, 6rem)/0.9 var(--font-display); }
+.race__date span, .race__sport { color: var(--color-chalk-muted); font-size: var(--text-sm); }
+.race__body { display: grid; gap: var(--space-xs); }
+.race__name { font: 800 clamp(2rem, 4.4vw, 4.25rem)/1 var(--font-display); text-transform: uppercase; }
+.race__distance { font-weight: 700; white-space: nowrap; }
+.race__icon { transition: transform var(--dur-long) var(--ease-out); }
+.race:hover .race__icon { transform: rotate(45deg); }
+
+/* Method: four beats and the pulse line */
+.method { padding: var(--section-gap) var(--pad-x); }
+.method__title { font-size: clamp(3.5rem, 8vw, 8rem); }
+.method__title { margin-bottom: var(--space-2xl); }
+.beat__pulse { position: absolute; top: 0; left: 0; width: 100%; height: 56px; transform: translateY(-50%); overflow: visible; }
+.beat__pulse path { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.method__list { margin: 0; padding: 0; list-style: none; }
+.beat { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: center; padding-block: var(--space-xl) var(--space-lg); }
+.beat__name { margin: 0; font-size: clamp(4rem, 10vw, 10rem); line-height: 1; }
+.beat__text { max-width: 36ch; color: var(--color-ink-2); font-size: var(--text-lg); }
+
+/* Finish: the lime field and the team crossing the line */
+.finish { --color-focus: var(--color-accent-ink); position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: end; gap: var(--gap-columns); min-height: 100svh; padding: var(--section-gap) var(--pad-x) 0; background: var(--color-accent); color: var(--color-accent-ink); overflow: clip; }
+.finish__copy { display: grid; gap: var(--space-lg); justify-items: start; padding-bottom: var(--section-gap); }
+.finish__title { font-size: clamp(4rem, 9vw, 9rem); max-width: 12ch; color: var(--color-accent-ink); }
+.finish__mail { color: var(--color-accent-ink); font: 800 clamp(2rem, 4vw, 3.5rem)/1.1 var(--font-display); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; overflow-wrap: break-word; min-width: 0; border-radius: 2px; }
+.finish__mail:hover { text-decoration-color: transparent; }
+.finish__mail:active { opacity: 0.75; }
+.finish__mail:focus-visible { outline: 2px solid var(--color-accent-ink); outline-offset: 4px; }
+.finish__team { justify-self: end; width: 100%; max-width: 620px; }
+
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-xl); padding: var(--space-xl) var(--pad-x); color: var(--color-muted); font-size: var(--text-sm); }
+
+/* Load: the start */
+@keyframes photo-settle { from { opacity: 0.2; transform: scale(1.18); } }
+@keyframes runner-in { from { opacity: 0; transform: translateX(-28%); } }
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } }
+@keyframes ticker-run { to { transform: translateX(-50%); } }
+
+/* Once-only fallback where scroll timelines are missing: the class comes from the script, so the page is whole without it */
+.js.reveal-once [data-reveal] { transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+.js.reveal-once [data-reveal]:not(.is-seen) { opacity: 0; transform: translateY(40px); }
+.js.reveal-once .beat .beat__name { transition: color 0.9s var(--ease-out) 0.2s; }
+.js.reveal-once .beat.is-seen .beat__name { color: var(--color-accent); }
+
+/* Scroll: every move is tied to the thumb, and the base above is the finished page */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .spine { position: fixed; top: 0; left: 0; right: 0; z-index: var(--z-toast); display: block; height: 3px; background: var(--color-accent); transform-origin: left center; animation: spine-grow linear both; animation-timeline: scroll(root); }
+    .bar { animation: bar-solid linear both; animation-timeline: scroll(root); animation-range: 0 240px; }
+    .hero { view-timeline: --hero block; }
+    .hero__media { animation: hero-recede linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    .hero__runner-track { animation: runner-dash linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    .hero__content { animation: content-lift linear both; animation-timeline: --hero; animation-range: exit 0% exit 45%; }
+
+    [data-reveal] { animation: rise-in linear both; animation-timeline: view(); animation-range: entry calc(var(--i, 0) * 5%) entry calc(65% + var(--i, 0) * 5%); }
+
+    .speed { view-timeline: --speed block; }
+    .speed__lines i { animation: line-run linear both; animation-timeline: --speed; animation-range: cover 0% cover 100%; }
+    .speed__word--a { animation: from-left linear both; animation-timeline: --speed; animation-range: entry 10% cover 45%; }
+    .speed__word--b { animation: from-below linear both; animation-timeline: --speed; animation-range: entry 25% cover 50%; }
+    .speed__word--c { animation: from-right linear both; animation-timeline: --speed; animation-range: entry 10% cover 45%; }
+    .speed__cyclist { animation: cyclist-cross linear both; animation-timeline: --speed; animation-range: cover 5% cover 75%; }
+
+    .race::before { transition: transform 0.55s var(--ease-out); }
+    .beat__pulse path { animation: pulse-draw linear both; animation-timeline: view(); animation-range: entry 90% cover 50%; }
+    .beat__name { animation: beat-light linear both; animation-timeline: view(); animation-range: entry 90% cover 50%; }
+    .finish__team { animation: team-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .finish__title { animation: from-below linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
+    .chapter { view-timeline: --chapter block; height: 340svh; }
+    .chapter__pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
+    .chapter__title { position: absolute; top: calc(var(--nav-h) + var(--space-xl)); left: var(--pad-x); z-index: 3; padding: 0; font-size: clamp(2.5rem, 4.6vw, 4.75rem); max-width: 20ch; }
+    .panel { position: absolute; inset: 0; min-height: 0; }
+    .panel--2 { animation: panel-wipe linear both; animation-timeline: --chapter; animation-range: contain 26% contain 40%; }
+    .panel--3 { animation: panel-wipe linear both; animation-timeline: --chapter; animation-range: contain 60% contain 74%; }
+    .panel__photo { animation: panel-drift linear both; animation-timeline: --chapter; }
+    .panel--1 .panel__photo { animation-range: contain 0% contain 40%; }
+    .panel--2 .panel__photo { animation-range: contain 26% contain 74%; }
+    .panel--3 .panel__photo { animation-range: contain 60% contain 100%; }
+    .panel__name { animation: name-slide linear both; animation-timeline: --chapter; }
+    .panel--1 .panel__name { animation-range: contain 0% contain 34%; }
+    .panel--2 .panel__name { animation-range: contain 30% contain 66%; }
+    .panel--3 .panel__name { animation-range: contain 64% contain 100%; }
+    .chapter__note { position: absolute; bottom: var(--space-lg); left: var(--pad-x); z-index: 3; padding: 0; }
+    .panel--1 .panel__copy { animation: copy-out linear both; animation-timeline: --chapter; animation-range: contain 16% contain 25%; }
+    .panel--2 .panel__copy { animation: copy-through linear both; animation-timeline: --chapter; animation-range: contain 36% contain 60%; }
+    .panel--3 .panel__copy { animation: copy-in linear both; animation-timeline: --chapter; animation-range: contain 70% contain 80%; }
+  }
+}
+
+@keyframes spine-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes bar-solid { from { background-color: transparent; } to { background-color: var(--color-paper); } }
+@keyframes hero-recede { to { opacity: 0.35; transform: scale(1.12) translateY(6%); } }
+@keyframes runner-dash { 70% { opacity: 1; } to { opacity: 0; transform: translate(42%, -20%) rotate(6deg) scale(1.1); } }
+@keyframes content-lift { to { opacity: 0; transform: translateY(-18%); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
+@keyframes line-run { from { transform: translateX(-120%); } to { transform: translateX(260%); } }
+@keyframes from-left { from { opacity: 0; transform: translateX(-24%); } to { opacity: 1; transform: none; } }
+@keyframes from-right { from { opacity: 0; transform: translateX(24%); } to { opacity: 1; transform: none; } }
+@keyframes from-below { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
+@keyframes cyclist-cross { from { transform: translateX(-110%) rotate(-4deg); } to { transform: translateX(8%) rotate(0deg); } }
+@keyframes pulse-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes beat-light { from { color: var(--color-ink); } to { color: var(--color-accent); } }
+@keyframes team-rise { from { opacity: 0.4; transform: translateY(40%) scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes panel-wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes panel-drift { from { transform: scale(1.16); } to { transform: scale(1); } }
+@keyframes copy-out { to { opacity: 0; transform: translateY(-24px); } }
+@keyframes copy-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes copy-through { 0% { opacity: 0; transform: translateY(24px); } 30% { opacity: 1; transform: none; } 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-24px); } }
+@keyframes name-slide { from { transform: translateX(14%); } to { transform: translateX(-3%); } }
+
+@media (max-width: 60rem) {
+  .hero__runner-track { top: calc(var(--nav-h) + var(--space-md)); bottom: auto; right: -18%; width: 100%; opacity: 0.85; }
+  .race { grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--space-md) var(--space-lg); }
+  .race__distance { grid-column: 2; }
+  .race__icon { display: none; }
+  .beat { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+  .finish { grid-template-columns: minmax(0, 1fr); }
+  .finish__copy { padding-bottom: 0; }
+  .finish__team { justify-self: center; max-width: 420px; }
+  .intro__copy { justify-self: start; }
+  .speed__cyclist { width: 110%; right: -30%; bottom: -4%; opacity: 0.7; }
+}
+
+@media (max-width: 40rem) {
+  .ticker__toggle { position: static; display: block; margin: var(--space-lg) var(--pad-x) 0 auto; }
+  .ticker { padding-bottom: var(--space-xl); }
+  .panel__name, .hero__word, .speed__word { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ticker__track { animation: none; }
+  .ticker__toggle { display: none; }
+  .beat__name { color: var(--color-accent); }
+  .pill, .pill > svg, .text-link, .race::before, .race__icon, .ticker__toggle, .js .word-enter-active, .js .word-leave-active { transition: none; }
+}
