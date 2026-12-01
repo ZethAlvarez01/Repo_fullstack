@@ -1,5 +1,5 @@
 /* Hallmark · shape: Deck (a fanned deck in the hero, a stacked deck of worlds below) · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "the page takes on the colour of each project's world as it passes; Zeth's purple is home" · vibe: "a deck of shipped work, each card its own world"
- * paper: oklch(97.5% 0.008 290) · accent: oklch(52% 0.23 290), the user's #8257f6 · display: Clash Grotesk · body: Switzer · hero: the name on a purple field beside a loose collage of the five real project shots, each lifting and straightening on hover · hero-review: fix · 5 findings · 4 resolved 1 partial (the WhatsApp bubble still floats over the 375 collage) · nav: edge-aligned, recoloured by the world under it · footer: colophon line · imagery: the user's 4 project images, Digimon Alpha kept as its pixel screen · signature: the stacked deck whose cards recolour the nav and the page as they pass
+ * paper: oklch(97.5% 0.008 290) · accent: oklch(52% 0.23 290), the user's #8257f6 · display: Clash Grotesk · body: Switzer · hero: the name on a purple field beside a loose collage of the five real project shots, each lifting and straightening on hover · hero-review: fix · 5 findings · 4 resolved 1 partial (the WhatsApp bubble still floats over the 375 collage) · nav: edge-aligned, recoloured by the world under it · footer: colophon line · imagery: the user's 4 project images, Digimon Alpha kept as its pixel screen · signature: the stacked deck whose cards recolour the nav and the section ground as they pass · finish-review: subagent · 6 findings · 5 resolved · 1 noted (owner copy repeats "útil")
  * axes: mid/grotesk-sans/chromatic-violet · posture: full-palette (field: the purple home in hero and contact; worlds: each project's own ground on its card; signal: the purple on paper) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: P, a portfolio argues little; the colour shift makes the claim that each project was built as its own world */
 /* Hallmark · waive 80 · the Digimon Alpha preview is the app's own pixel screen kept from the page · capturing /vpet/ shows an API offline error until the backend runs */
@@ -43,7 +43,6 @@ h1 { font-size: var(--text-display); } h2 { font-size: var(--text-section); max-
 
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-paper); }
 .skip:focus-visible { top: var(--space-md); }
-.scroll-progress { position: fixed; top: 0; left: 0; right: 0; z-index: var(--z-toast); height: 3px; background: var(--w-ink, var(--color-accent)); transform-origin: left center; pointer-events: none; }
 
 /* Hero: the purple home, the name, and the fan of real work */
 .hero { display: grid; align-items: center; min-height: calc(100svh - var(--nav-h)); padding-block: var(--space-2xl) var(--space-3xl); background: var(--w-bg); color: var(--w-ink); overflow: clip; }
@@ -92,15 +91,18 @@ h1 { font-size: var(--text-display); } h2 { font-size: var(--text-section); max-
 .pixel-digi--right { filter: hue-rotate(140deg); transform: scaleX(-1); }
 .pixel-signal { display: flex; gap: var(--space-2xs); }
 .pixel-signal > i { display: block; width: 6px; height: 6px; background: var(--color-pixel-amber); }
+.fan__card { container-type: inline-size; }
+.fan__card .pixel-screen > small { display: none; }
+@container (max-width: 300px) { .pixel-digi, .pixel-signal { zoom: 0.55; } }
 .deck-card:hover .pixel-signal > i { animation: signal-pulse 1.2s steps(2, end) infinite; }
 .deck-card:hover .pixel-signal > i:nth-child(2) { animation-delay: -0.4s; }
 .deck-card:hover .pixel-signal > i:nth-child(3) { animation-delay: -0.8s; }
 @keyframes signal-pulse { 50% { background: var(--color-pixel-green); transform: translateY(-4px); } }
 
 /* Work: a deck of worlds that stack as they arrive */
-.work { padding-block: var(--section-gap) var(--section-gap-s); }
-.work__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
-.work__head .lead { justify-self: end; color: var(--color-ink-2); }
+/* The section takes the ground of the world under the nav: purple home, then each card's own */
+.work { padding-block: var(--section-gap-s) var(--section-gap-s); background: var(--w-bg, var(--color-field)); transition: background-color var(--dur-long) var(--ease-out); }
+.work__head { margin-bottom: var(--space-2xl); color: var(--w-ink); }
 .deck { display: grid; gap: var(--space-2xl); margin: 0; padding: 0; list-style: none; }
 .deck__item { position: sticky; top: calc(var(--nav-h) + var(--space-lg) + var(--i) * 12px); }
 .deck-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; min-height: min(calc(100svh - var(--nav-h) - var(--space-3xl)), 680px); padding: var(--space-2xl); border-radius: var(--radius-card); background: var(--w-bg); color: var(--w-ink); text-decoration: none; box-shadow: var(--shadow-lift); }
@@ -125,13 +127,13 @@ h1 { font-size: var(--text-display); } h2 { font-size: var(--text-section); max-
 .about__statement { grid-column: 1 / span 7; max-width: none; font-size: var(--text-display-s); line-height: 1; }
 .about__copy { grid-column: 9 / -1; display: grid; gap: var(--space-lg); color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.5; }
 
-/* Capabilities: four across */
+/* Capabilities: full-width rows, the name set large */
 .skills { padding-block: 0 var(--section-gap-l); }
 .skills__title { margin-bottom: var(--space-2xl); }
-.skills__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
-.skills__grid > li { display: grid; align-content: start; gap: var(--space-sm); padding-top: var(--space-lg); border-top: 2px solid var(--color-ink); }
-.skills__grid h3 { font-size: var(--text-2xl); line-height: 1.05; }
-.skills__grid p { color: var(--color-ink-2); }
+.skills__list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--color-ink); }
+.skills__list > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.skills__list h3 { grid-column: 1 / span 7; max-width: none; font-size: var(--text-display-s); line-height: 1; }
+.skills__list p { grid-column: 8 / -1; max-width: 40ch; color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.45; }
 
 /* Contact: back home */
 .contact { padding-block: var(--section-gap); background: var(--w-bg); color: var(--w-ink); }
@@ -162,18 +164,18 @@ h1 { font-size: var(--text-display); } h2 { font-size: var(--text-section); max-
   .deck-card__shot { order: -1; }
   .about__statement, .about__copy, .contact__info, .contact__panel { grid-column: 1 / -1; }
   .about__grid, .contact__grid { row-gap: var(--space-xl); }
-  .skills__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
+  .skills__list > li { row-gap: var(--space-sm); }
+  .skills__list h3, .skills__list p { grid-column: 1 / -1; }
 }
 
 @media (max-width: 40rem) {
   .deck-card { padding: var(--space-lg); border-radius: var(--radius-media); }
-  .skills__grid { grid-template-columns: minmax(0, 1fr); }
   .contact__panel { padding: var(--space-lg); }
   .email-link { font-size: var(--text-lg); white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .btn > svg, .fan__card, .text-link, .text-link > svg, .deck-card__cta, .deck-card__cta > svg, .email-link { transition: none; }
+  .work, .btn, .btn > svg, .fan__card, .text-link, .text-link > svg, .deck-card__cta, .deck-card__cta > svg, .email-link { transition: none; }
   .deck-card:hover .pixel-signal > i { animation: none; }
 }

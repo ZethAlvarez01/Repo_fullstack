@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted } from 'vue'
 import ContactEmail from './components/ContactEmail.vue'
 import ProjectCard from './components/ProjectCard.vue'
 import SiteHeader from './components/SiteHeader.vue'
@@ -84,7 +84,6 @@ const capabilities = [
   { name: 'Software Engineering', text: 'Arquitectura, pruebas, integración, despliegue y evolución de productos.' },
 ]
 
-const scrollProgress = ref(0)
 let ticking = false
 
 // El mundo que está justo bajo la barra le presta su color a la página.
@@ -100,8 +99,6 @@ function updateScroll() {
   if (ticking) return
   ticking = true
   requestAnimationFrame(() => {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight
-    scrollProgress.value = maxScroll > 0 ? window.scrollY / maxScroll : 0
     updateWorld()
     ticking = false
   })
@@ -121,7 +118,6 @@ onBeforeUnmount(() => {
 
 <template>
   <a class="skip" href="#proyectos">Saltar a los proyectos</a>
-  <div class="scroll-progress" aria-hidden="true" :style="{ transform: `scaleX(${scrollProgress})` }" />
   <SiteHeader />
 
   <main>
@@ -165,12 +161,9 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <section id="proyectos" class="work" data-world="paper">
+    <section id="proyectos" class="work">
       <div class="container">
-        <div class="work__head">
-          <h2>Proyectos</h2>
-          <p class="lead">Cinco productos, cada uno con su propio color. La página cambia con ellos.</p>
-        </div>
+        <h2 class="work__head" data-world="home">Proyectos</h2>
         <ol class="deck">
           <ProjectCard :project="projects[0]" :index="0" href="/lumina.html" />
           <ProjectCard :project="projects[1]" :index="1" href="/pulse.html" />
@@ -194,7 +187,7 @@ onBeforeUnmount(() => {
     <section id="habilidades" class="skills" data-world="paper">
       <div class="container">
         <h2 class="skills__title">Capacidades</h2>
-        <ul class="skills__grid">
+        <ul class="skills__list">
           <li v-for="capability in capabilities" :key="capability.name">
             <h3>{{ capability.name }}</h3>
             <p>{{ capability.text }}</p>

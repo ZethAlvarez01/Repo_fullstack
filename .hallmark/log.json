@@ -3,6 +3,35 @@
   "mode": "redesign",
   "depth": "full",
   "scope": "page",
+  "shape": "Deck",
+  "theme": "custom",
+  "axes": "mid/grotesk-sans/chromatic-violet",
+  "hero": "name on purple field beside a collage of five project shots",
+  "nav": "edge-aligned, recoloured by world",
+  "footer": "colophon line",
+  "imagery": "the user 4 project images, Digimon Alpha pixel screen",
+  "photos": [],
+  "entry": "frontend/src/App.vue",
+  "fingerprint": "collage-hero / sticky-deck-worlds / statement / rows / form-band / colophon",
+  "sections": [
+   "Hero (collage)",
+   "Sticky deck of project worlds",
+   "Statement",
+   "Rows",
+   "Contact form on purple",
+   "Footer colophon"
+  ],
+  "signature": "stacked deck whose cards recolour the nav and section ground",
+  "waived": [
+   "80"
+  ],
+  "prompt": "software engineer portfolio landing, from scratch, dynamic modern minimal, purple anchor",
+  "date": "2026-12-01"
+ },
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
   "shape": "Marquee Hero",
   "theme": "cobalt",
   "axes": "light/grotesk-sans/chromatic-violet",

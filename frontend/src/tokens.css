@@ -32,6 +32,7 @@
   --radius-card: 28px; --radius-media: 14px; --radius-input: 12px; --radius-pill: 999px; --rule-hair: 1px;
   --shadow-card: 0 1px 2px oklch(19% 0.035 290 / 0.08);
   --shadow-lift: 0 22px 44px -22px oklch(22% 0.12 290 / 0.6);
+  --shadow-icon: 0 6px 10px oklch(22% 0.12 290 / 0.35);
   --tracking-display: -0.025em;
   --nav-h: 72px;
 }
