@@ -5,11 +5,11 @@ const menuOpen = ref(false)
 const activeLink = ref('#inicio')
 
 const links = [
-  { label: 'inicio', href: '#inicio' },
-  { label: 'sobre mí', href: '#sobre-mi' },
-  { label: 'proyectos', href: '#proyectos' },
-  { label: 'capacidades', href: '#habilidades' },
-  { label: 'contacto', href: '#contacto' },
+  { label: 'Inicio', href: '#inicio' },
+  { label: 'Proyectos', href: '#proyectos' },
+  { label: 'Sobre mí', href: '#sobre-mi' },
+  { label: 'Capacidades', href: '#habilidades' },
+  { label: 'Contacto', href: '#contacto' },
 ]
 
 function selectLink(href: string) {
@@ -25,39 +25,77 @@ function updateActiveSection() {
   if (current) activeLink.value = current.href
 }
 
-onMounted(() => window.addEventListener('scroll', updateActiveSection, { passive: true }))
-onBeforeUnmount(() => window.removeEventListener('scroll', updateActiveSection))
+function closeOnEscape(event: KeyboardEvent) {
+  if (event.key === 'Escape') menuOpen.value = false
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', updateActiveSection, { passive: true })
+  window.addEventListener('keydown', closeOnEscape)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', updateActiveSection)
+  window.removeEventListener('keydown', closeOnEscape)
+})
 </script>
 
 <template>
   <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="Ir al inicio" @click="selectLink('#inicio')">
-      <span class="brand-mark" aria-hidden="true"><i /><i /><i /><i /></span>
-      <span>ZETH.DEV</span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="Navegación principal">
-      <a v-for="(link, index) in links" :key="link.href" :class="{ active: activeLink === link.href }" :href="link.href" @click="selectLink(link.href)">
-        <small>0{{ index + 1 }}</small>{{ link.label }}
+    <div class="container site-header__bar">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio" @click="selectLink('#inicio')">
+        <span class="brand-mark" aria-hidden="true"><i /><i /><i /><i /></span>
+        <span>zeth.dev</span>
       </a>
-    </nav>
 
-    <button class="menu-toggle" :class="{ open: menuOpen }" type="button" :aria-expanded="menuOpen" aria-controls="mobile-nav" :aria-label="menuOpen ? 'Cerrar menú' : 'Abrir menú'" @click="menuOpen = !menuOpen">
-      <span /><span />
-    </button>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a
+          v-for="link in links"
+          :key="link.href"
+          :class="{ active: activeLink === link.href, 'key key--quiet': link.href === '#contacto' }"
+          :aria-current="activeLink === link.href ? 'true' : undefined"
+          :href="link.href"
+          @click="selectLink(link.href)"
+        >{{ link.label }}</a>
+      </nav>
 
-    <nav id="mobile-nav" class="mobile-nav" :class="{ open: menuOpen }" aria-label="Navegación móvil">
-      <a v-for="(link, index) in links" :key="link.href" :class="{ active: activeLink === link.href }" :href="link.href" @click="selectLink(link.href)">
-        <small>0{{ index + 1 }}</small>{{ link.label }}
-      </a>
+      <button class="menu-toggle" :class="{ open: menuOpen }" type="button" :aria-expanded="menuOpen" aria-controls="mobile-nav" :aria-label="menuOpen ? 'Cerrar menú' : 'Abrir menú'" @click="menuOpen = !menuOpen">
+        <span /><span />
+      </button>
+    </div>
+
+    <nav v-show="menuOpen" id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil">
+      <a v-for="link in links" :key="link.href" :class="{ active: activeLink === link.href }" :aria-current="activeLink === link.href ? 'true' : undefined" :href="link.href" @click="selectLink(link.href)">{{ link.label }}</a>
     </nav>
   </header>
 </template>
 
 <style scoped>
-.site-header{align-items:center;background:rgba(247,245,242,.94);border-bottom:1px solid var(--line);display:flex;height:70px;justify-content:space-between;padding:0 var(--page);position:sticky;top:0;z-index:100;backdrop-filter:blur(14px)}
-.brand{align-items:center;display:flex;font:700 1rem 'Space Grotesk',sans-serif;gap:.75rem;letter-spacing:.04em;text-decoration:none}.brand-mark{display:grid;gap:2px;grid-template-columns:repeat(2,5px);transform:rotate(45deg)}.brand-mark i{background:var(--purple);display:block;height:5px;width:5px}
-.desktop-nav{align-items:stretch;display:flex;height:100%;gap:2.2rem}.desktop-nav a,.mobile-nav a{align-items:center;display:flex;font:500 .72rem 'DM Mono',monospace;gap:.55rem;text-decoration:none;text-transform:uppercase;transition:color .2s}.desktop-nav small,.mobile-nav small{color:var(--muted);font-size:.55rem}.desktop-nav a:hover,.desktop-nav a.active,.mobile-nav a.active{color:var(--purple)}
-.menu-toggle{background:none;border:0;cursor:pointer;display:none;height:42px;position:relative;width:42px}.menu-toggle span{background:var(--ink);height:2px;left:8px;position:absolute;transition:.25s;width:26px}.menu-toggle span:first-child{top:15px}.menu-toggle span:last-child{top:25px}.menu-toggle.open span:first-child{top:20px;transform:rotate(45deg)}.menu-toggle.open span:last-child{top:20px;transform:rotate(-45deg)}.mobile-nav{display:none}
-@media(max-width:850px){.desktop-nav{display:none}.menu-toggle{display:block}.mobile-nav{background:var(--paper);border-bottom:1px solid var(--line);display:grid;gap:1.1rem;left:0;opacity:0;padding:1.7rem var(--page);pointer-events:none;position:absolute;top:100%;transform:translateY(-10px);transition:.25s;width:100%}.mobile-nav.open{opacity:1;pointer-events:auto;transform:none}.mobile-nav a{font-size:.85rem}}
+.site-header { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.site-header__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: var(--nav-h); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-sm); font: 600 var(--text-lg)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); text-decoration: none; border-radius: var(--radius-input); }
+.brand-mark { display: grid; grid-template-columns: repeat(2, var(--space-2xs)); gap: var(--space-3xs); transform: rotate(45deg); }
+.brand-mark i { display: block; width: var(--space-2xs); height: var(--space-2xs); background: var(--color-accent); }
+.desktop-nav { display: flex; align-items: center; gap: var(--space-xl); }
+.desktop-nav a:not(.key), .mobile-nav a { position: relative; color: var(--color-ink-2); font: 500 var(--text-sm)/1 var(--font-display); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+.desktop-nav a:not(.key)::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--space-xs)); height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-short) var(--ease-out); }
+.desktop-nav a:not(.key):hover { color: var(--color-ink); }
+.desktop-nav a:not(.key):active { color: var(--color-accent-deep); }
+.desktop-nav a.active:not(.key) { color: var(--color-ink); }
+.desktop-nav a.active:not(.key)::after { transform: scaleX(1); }
+.desktop-nav a:focus-visible, .mobile-nav a:focus-visible, .brand:focus-visible, .menu-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.desktop-nav .key { min-height: 40px; font-size: var(--text-sm); }
+.menu-toggle { display: none; position: relative; width: 44px; height: 44px; border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-input); background: var(--color-key-face); box-shadow: var(--shadow-key); cursor: pointer; transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
+.menu-toggle:hover { transform: translateY(-1px); }
+.menu-toggle:active { transform: translateY(3px); box-shadow: var(--shadow-key-press); }
+.menu-toggle span { position: absolute; top: calc(50% - 1px); left: var(--space-sm); right: var(--space-sm); height: 2px; background: var(--color-ink); transition: transform var(--dur-short) var(--ease-out); }
+.menu-toggle span:first-child { transform: translateY(-4px); }
+.menu-toggle span:last-child { transform: translateY(4px); }
+.menu-toggle.open span:first-child { transform: rotate(45deg); }
+.menu-toggle.open span:last-child { transform: rotate(-45deg); }
+.mobile-nav { display: grid; padding: var(--space-sm) var(--gutter) var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); background: var(--color-paper); }
+.mobile-nav a { padding: var(--space-sm) 0; font-size: var(--text-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.mobile-nav a.active { color: var(--color-accent-deep); }
+@media (max-width: 60rem) { .desktop-nav { display: none; } .menu-toggle { display: block; } }
+@media (min-width: 60.0625rem) { .mobile-nav { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .menu-toggle, .menu-toggle span, .desktop-nav a::after { transition: none; } }
 </style>

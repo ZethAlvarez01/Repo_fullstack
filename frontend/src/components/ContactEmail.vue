@@ -37,15 +37,34 @@ async function enviar() {
 
 <template>
   <form class="contact-form" @submit.prevent="enviar">
-    <div class="form-head"><span>ENVÍAME UN MENSAJE</span><small>RESPUESTA DIRECTA A TU CORREO</small></div>
-    <label><span>01 / NOMBRE</span><input v-model="nombre" autocomplete="name" placeholder="Tu nombre" maxlength="100" required></label>
-    <label><span>02 / CORREO</span><input v-model="correo" type="email" autocomplete="email" placeholder="nombre@correo.com" required></label>
-    <label><span>03 / MENSAJE</span><textarea v-model="mensaje" placeholder="Cuéntame sobre tu proyecto" maxlength="3000" required /></label>
-    <button type="submit" :disabled="enviando"><span>{{ enviando ? 'ENVIANDO...' : 'ENVIAR MENSAJE' }}</span><b aria-hidden="true">→</b></button>
-    <p v-if="estado" class="form-status" :class="{ success: exito }" role="status">{{ estado }}</p>
+    <div class="form-head">
+      <h3>Envíame un mensaje</h3>
+      <p>Respuesta directa a tu correo.</p>
+    </div>
+    <label><span>Nombre</span><input v-model="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" maxlength="100" required></label>
+    <label><span>Correo</span><input v-model="correo" name="correo" type="email" autocomplete="email" placeholder="nombre@correo.com" required></label>
+    <label><span>Mensaje</span><textarea v-model="mensaje" name="mensaje" placeholder="Cuéntame sobre tu proyecto" maxlength="3000" required /></label>
+    <button class="key key--primary" type="submit" :disabled="enviando" :aria-busy="enviando ? 'true' : undefined">{{ enviando ? 'Enviando…' : 'Enviar mensaje' }}</button>
+    <p class="form-status" :class="{ success: exito, error: estado && !exito }" role="status">{{ estado }}</p>
   </form>
 </template>
 
 <style scoped>
-.contact-form{display:grid;gap:0}.form-head{align-items:end;border-bottom:1px solid rgba(255,255,255,.45);display:flex;justify-content:space-between;padding:0 0 1.5rem}.form-head span{font:600 1.1rem 'Space Grotesk',sans-serif}.form-head small,label>span{font:400 .6rem 'DM Mono',monospace;letter-spacing:.12em}.contact-form label{border-bottom:1px solid rgba(255,255,255,.35);display:grid;gap:.7rem;padding:1.35rem 0}.contact-form input,.contact-form textarea{background:transparent;border:0;border-radius:0;color:white;font:400 1rem 'Space Grotesk',sans-serif;outline:0;padding:0;resize:vertical;width:100%}.contact-form input::placeholder,.contact-form textarea::placeholder{color:rgba(255,255,255,.58)}.contact-form textarea{min-height:110px}.contact-form label:focus-within{border-color:white}.contact-form button{align-items:center;background:white;border:0;color:var(--purple-dark);cursor:pointer;display:flex;font:600 .76rem 'DM Mono',monospace;justify-content:space-between;letter-spacing:.08em;margin-top:1.5rem;padding:1rem 1.2rem;transition:.25s}.contact-form button:hover{background:var(--ink);color:white;transform:translate(-3px,-3px)}.contact-form button:disabled{cursor:wait;opacity:.65}.contact-form button b{font-size:1.35rem}.form-status{font:400 .72rem/1.5 'DM Mono',monospace;margin:1rem 0 0}.form-status.success{color:#d8ff9c}@media(max-width:600px){.form-head{align-items:start;flex-direction:column;gap:.5rem}}
+.contact-form { display: grid; gap: var(--space-lg); }
+.form-head { display: grid; gap: var(--space-2xs); }
+.form-head p { color: var(--color-muted); font-size: var(--text-sm); }
+.contact-form label { display: grid; gap: var(--space-xs); }
+.contact-form label > span { color: var(--color-ink-2); font: 500 var(--text-sm)/1.2 var(--font-display); }
+.contact-form input, .contact-form textarea { width: 100%; min-height: 48px; padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-input); background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.4 var(--font-body); outline: 2px solid transparent; outline-offset: -2px; transition: background-color var(--dur-short) var(--ease-out); }
+.contact-form textarea { min-height: 136px; resize: vertical; }
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--color-muted); }
+.contact-form input:hover, .contact-form textarea:hover { background: var(--color-paper-2); }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible { outline-color: var(--color-focus); }
+.contact-form input:user-invalid, .contact-form textarea:user-invalid { border-color: var(--color-error); }
+.contact-form .key { justify-self: start; }
+.form-status { min-height: 1lh; color: var(--color-muted); font-size: var(--text-sm); }
+.form-status.success { color: var(--color-success); }
+.form-status.error { color: var(--color-error); }
+@media (max-width: 40rem) { .contact-form .key { justify-self: stretch; } }
+@media (prefers-reduced-motion: reduce) { .contact-form input, .contact-form textarea { transition: none; } }
 </style>

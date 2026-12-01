@@ -8,10 +8,16 @@ const whatsappUrl = `https://wa.me/${telefono}?text=${mensaje}`
 
 <template>
   <a class="whatsapp-button" :href="whatsappUrl" target="_blank" rel="noopener noreferrer" aria-label="Contactar a Zeth por WhatsApp" title="Escríbeme por WhatsApp">
-    <span class="button-label">WHATSAPP</span><img :src="whatsappIcon" alt="" aria-hidden="true">
+    <img :src="whatsappIcon" alt="" aria-hidden="true" width="32" height="32">
   </a>
 </template>
 
 <style scoped>
-.whatsapp-button{align-items:center;bottom:clamp(1rem,3vw,2rem);display:flex;gap:.7rem;position:fixed;right:clamp(1rem,3vw,2rem);text-decoration:none;z-index:1000}.button-label{background:var(--ink);color:white;font:600 .6rem 'DM Mono',monospace;letter-spacing:.1em;opacity:0;padding:.6rem .75rem;transform:translateX(8px);transition:.25s}.whatsapp-button img{display:block;filter:drop-shadow(0 7px 11px rgba(30,20,45,.24));height:58px;object-fit:contain;transition:.25s;width:58px}.whatsapp-button:hover .button-label{opacity:1;transform:none}.whatsapp-button:hover img{transform:translateY(-3px) scale(1.05)}.whatsapp-button:focus-visible{outline:3px solid var(--purple);outline-offset:5px}@media(max-width:600px){.button-label{display:none}.whatsapp-button img{height:52px;width:52px}}@media(prefers-reduced-motion:reduce){.button-label,.whatsapp-button img{transition:none}}
+.whatsapp-button { position: fixed; right: var(--space-lg); bottom: var(--space-lg); z-index: var(--z-toast); display: grid; place-items: center; width: 52px; height: 52px; border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-key-face); box-shadow: var(--shadow-key); transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
+.whatsapp-button img { width: 32px; height: 32px; object-fit: contain; }
+.whatsapp-button:hover { transform: translateY(-1px); }
+.whatsapp-button:active { transform: translateY(3px); box-shadow: var(--shadow-key-press); }
+.whatsapp-button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+@media (max-width: 40rem) { .whatsapp-button { right: var(--space-md); bottom: var(--space-md); } }
+@media (prefers-reduced-motion: reduce) { .whatsapp-button { transition: none; } }
 </style>
