@@ -1,0 +1,31 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Marquee Hero",
+  "theme": "cobalt",
+  "axes": "light/grotesk-sans/chromatic-violet",
+  "hero": "Ledge",
+  "nav": "edge-aligned",
+  "footer": "colophon block",
+  "imagery": "the user 4 project images, Digimon Alpha pixel screen",
+  "photos": [],
+  "entry": "frontend/src/App.vue",
+  "fingerprint": "ledge-field / index-pinned / statement / graphite-rows / form / colophon",
+  "sections": [
+   "Hero (ASCII field, Ledge)",
+   "Index with pinned preview",
+   "Statement",
+   "Rows (graphite band)",
+   "Form",
+   "Footer colophon"
+  ],
+  "signature": "ASCII field resolving into lanes that link to the five projects",
+  "waived": [
+   "80"
+  ],
+  "prompt": "software engineer portfolio landing, technical tone, purple anchor",
+  "date": "2026-12-01"
+ }
+]

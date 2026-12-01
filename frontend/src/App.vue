@@ -73,6 +73,15 @@ const capabilities = [
   { name: 'Software Engineering', text: 'Arquitectura, pruebas, integración, despliegue y evolución de productos.' },
 ]
 
+// Las mismas rutas que las filas, para el lienzo del hero y la vista previa.
+const routes: Record<string, string> = {
+  lumina: '/lumina.html',
+  pulse: '/pulse.html',
+  lume: '/lume.html',
+  vpet: '/vpet/',
+  supadupa: '/supadupa.html',
+}
+
 const activeProject = ref(projects[0].id)
 const scrollProgress = ref(0)
 let rowWatcher: IntersectionObserver | undefined
@@ -121,23 +130,23 @@ onBeforeUnmount(() => {
 
   <main>
     <section id="inicio" class="hero">
-      <HeroField :lanes="projects.map((project) => project.name)" />
+      <HeroField :lanes="projects.map((project) => ({ name: project.name, href: routes[project.id] }))" />
       <div class="container hero__inner">
         <h1 class="hero__title" data-field-avoid>Zeth Alvarez</h1>
         <div class="hero__foot">
           <p class="lead" data-field-avoid>Construyo productos digitales claros y funcionales, del frontend a los datos.</p>
-          <a class="key key--primary" href="#proyectos" data-field-avoid>Ver proyectos</a>
+          <a class="key key--primary" href="#proyectos" data-field-avoid="rail">Ver proyectos</a>
         </div>
       </div>
     </section>
 
     <section id="proyectos" class="work">
       <div class="container">
-        <h2 class="work__title">Trabajo seleccionado</h2>
+        <h2 class="work__title">Proyectos</h2>
 
         <div class="work__grid">
           <div class="work__preview" aria-hidden="true">
-            <div class="work__stage cut">
+            <a class="work__stage cut" :href="routes[activeProject]" tabindex="-1">
               <figure
                 v-for="project in projects"
                 :key="project.id"
@@ -152,7 +161,7 @@ onBeforeUnmount(() => {
                   <small>beta link // ready</small>
                 </div>
               </figure>
-            </div>
+            </a>
           </div>
 
           <ol class="work__list">

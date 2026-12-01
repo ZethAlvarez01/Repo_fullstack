@@ -3,7 +3,8 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 // Campo ASCII del hero: ruido a la izquierda que se resuelve, al cruzar el riel,
 // en cinco carriles que terminan en los proyectos reales.
-const props = defineProps<{ lanes: string[] }>()
+type Lane = { name: string; href: string }
+const props = defineProps<{ lanes: Lane[] }>()
 
 const RAMP = ' .:-=+*#%@'
 const CELL_W = 8
@@ -14,6 +15,8 @@ const RESOLVE_MS = 1800
 const wrap = ref<HTMLDivElement | null>(null)
 const canvas = ref<HTMLCanvasElement | null>(null)
 const live = ref(false)
+const placed = ref<{ name: string; href: string; x: number; y: number }[]>([])
+let placedKey = ''
 
 type Box = { x0: number; y0: number; x1: number; y1: number }
 
@@ -27,9 +30,9 @@ let onScreen = true
 let pointerX = -999
 let pointerY = -999
 let palette: string[] = []
-let ink = ''
 let labelFont = ''
 let avoid: Box[] = []
+let railAt = -1
 let resizer: ResizeObserver | undefined
 let watcher: IntersectionObserver | undefined
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -66,8 +69,7 @@ function readStyles() {
   const styles = getComputedStyle(wrap.value as HTMLElement)
   const token = (name: string) => styles.getPropertyValue(name).trim()
   palette = ['--color-glyph-1', '--color-glyph-2', '--color-glyph-3', '--color-glyph-4', '--color-accent', '--color-accent-deep'].map(token)
-  ink = token('--color-ink')
-  labelFont = `600 18px ${token('--font-display')}`
+  labelFont = `600 20px ${token('--font-display')}`
 }
 
 // Lo que el campo rodea: el titular, la frase y la acción, medidos en celdas.
@@ -75,8 +77,10 @@ function measureAvoid() {
   const box = wrap.value?.getBoundingClientRect()
   const hero = wrap.value?.parentElement
   if (!box || !hero) return
+  railAt = -1
   avoid = [...hero.querySelectorAll<HTMLElement>('[data-field-avoid]')].map((el) => {
     let rect = el.getBoundingClientRect()
+    if (el.dataset.fieldAvoid === 'rail') railAt = Math.round((rect.left - box.left) / CELL_W)
     if (el.tagName !== 'A' && el.tagName !== 'BUTTON') {
       const range = document.createRange()
       range.selectNodeContents(el)
@@ -109,14 +113,14 @@ function resize() {
 
 function layout() {
   const narrow = cols < 100
-  const rail = Math.round(cols * (narrow ? 0.04 : 0.44))
+  const rail = narrow ? Math.round(cols * 0.04) : railAt > 0 ? railAt : Math.round(cols * 0.44)
   const end = cols - Math.round(cols * (narrow ? 0.05 : 0.04))
   const top = narrow ? 0.07 : 0.1
   const step = narrow ? 0.075 : 0.09
   ctx!.font = labelFont
   const lanes = props.lanes.map((label, index) => {
-    const span = Math.ceil(ctx!.measureText(label).width / CELL_W)
-    return { row: Math.round(rows * (top + index * step)), label, labelStart: end - span, index }
+    const span = Math.ceil(ctx!.measureText(label.name).width / CELL_W)
+    return { row: Math.round(rows * (top + index * step)), label: label.name, href: label.href, labelStart: end - span, index }
   })
   return { narrow, rail, lanes }
 }
@@ -129,8 +133,8 @@ function draw() {
   const places: number[][] = palette.map(() => [])
   const { narrow, rail, lanes } = layout()
   const laneRows = new Map(lanes.map((lane) => [lane.row, lane]))
-  const railTop = lanes[0].row - 2
-  const railBottom = lanes[lanes.length - 1].row + 2
+  const railTop = lanes[0].row - 1
+  const railBottom = lanes[lanes.length - 1].row
   const railX = rail / cols
   const ledge = avoid.length ? Math.min(...avoid.map((b) => b.y0)) : rows
 
@@ -166,9 +170,17 @@ function draw() {
       if (above <= 0.5) continue
       const clear = smooth(0.5, 5, above)
 
+      // En móvil los carriles corren limpios: el ruido deja libre su banda.
+      let nearest = 99
+      for (const lane of lanes) nearest = Math.min(nearest, Math.abs(row - lane.row))
+      if (narrow && nearest <= 1) continue
+
       const toward = narrow ? 1 : 1 - smooth(railX - 0.16, railX, nx) * 0.85
+      const edge = smooth(0.02, 0.12, nx)
       let value = smooth(0.32, 0.78, fbm(col * 0.045 + drift, row * 0.09 - drift * 0.5))
-      value *= clear * toward * (0.3 + 0.7 * ease)
+      // Cerca del riel la masa se concentra en la fila de cada carril: de ahí sale.
+      if (!narrow) value += Math.exp(-(nearest * nearest) / 2.4) * smooth(railX - 0.22, railX, nx) * 0.75
+      value *= clear * toward * edge * (0.3 + 0.7 * ease)
 
       const px = (col - pointerX) / LENS
       const py = (row - pointerY) / (LENS / 2)
@@ -192,17 +204,15 @@ function draw() {
     for (let i = 0; i < chars.length; i++) ctx!.fillText(chars[i], at[i * 2] * CELL_W + 1, at[i * 2 + 1] * CELL_H + 2)
   })
 
-  // Los carriles terminan en el nombre del proyecto, en tipo sólido.
-  ctx.font = labelFont
-  ctx.textBaseline = 'middle'
-  ctx.fillStyle = ink
-  lanes.forEach((lane) => {
-    const show = smooth(0.45 + lane.index * 0.07, 0.65 + lane.index * 0.07, ease)
-    if (!show) return
-    ctx!.globalAlpha = show
-    ctx!.fillText(lane.label, lane.labelStart * CELL_W, lane.row * CELL_H + CELL_H / 2)
-  })
-  ctx.globalAlpha = 1
+  // Los carriles terminan en el nombre del proyecto: enlaces reales encima del lienzo.
+  const shown = lanes
+    .filter((lane) => ease >= 0.5 + lane.index * 0.07)
+    .map((lane) => ({ name: lane.label, href: lane.href, x: lane.labelStart * CELL_W, y: lane.row * CELL_H + CELL_H / 2 }))
+  const key = shown.map((lane) => `${lane.href}:${lane.x}:${lane.y}`).join('|')
+  if (key !== placedKey) {
+    placedKey = key
+    placed.value = shown
+  }
 }
 
 function frame(now: number) {
@@ -262,10 +272,19 @@ onBeforeUnmount(() => {
   <div ref="wrap" class="field" :class="{ 'is-live': live }" aria-hidden="true">
     <canvas ref="canvas" class="field__canvas" />
   </div>
+  <nav class="field__lanes" aria-label="Proyectos">
+    <a v-for="lane in placed" :key="lane.href" class="field__lane" :href="lane.href" :style="{ transform: `translate(${lane.x}px, ${lane.y}px)` }">{{ lane.name }}</a>
+  </nav>
 </template>
 
 <style scoped>
 .field { position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, var(--color-glyph-1) 1px, transparent 1.5px); background-size: var(--cell-w) var(--cell-h); pointer-events: none; }
 .field.is-live { background-image: none; }
 .field__canvas { display: block; width: 100%; height: 100%; }
+.field__lanes { position: absolute; inset: 0; z-index: var(--z-raised); pointer-events: none; }
+.field__lane { position: absolute; top: 0; left: 0; margin-top: -0.5lh; color: var(--color-ink); font: 600 var(--text-lg)/1.2 var(--font-display); letter-spacing: var(--tracking-display); white-space: nowrap; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; pointer-events: auto; border-radius: 2px; transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
+.field__lane:hover { color: var(--color-accent-deep); text-decoration-color: var(--color-accent); }
+.field__lane:active { color: var(--color-accent-edge); }
+.field__lane:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .field__lane { transition: none; } }
 </style>

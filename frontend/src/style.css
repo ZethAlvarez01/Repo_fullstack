@@ -1,10 +1,10 @@
 /* Hallmark · shape: Marquee Hero (draw c4db1b) · genre: modern-minimal · theme: Cobalt (deal 2/3, seed software-engineer-portfolio-five-fb05·92dbd87c·2026-12-01·r0), accent moved to the user's purple, hue 290 · redesign: full · job: hire
- * hero: Ledge (draw dealt Index; the name is the message and the index needs its own screen) · hero-review: fix · 5 findings · nav: edge-aligned, wordmark, four links and a Contacto key · footer: colophon block · imagery: the user's 4 project images, Digimon Alpha kept as its pixel screen · signature: an ASCII field where noise resolves into lanes ending in the five real projects, with a pointer lens
+ * hero: Ledge (draw dealt Index; the name is the message and the index needs its own screen) · hero-review: fix · 5 findings · 3 resolved 2 partial · finish-review: subagent · 8 findings · 8 resolved · gap: the desktop index shows one preview at a time, by design · nav: edge-aligned, wordmark, four links and a Contacto key · footer: colophon block · imagery: the user's 4 project images, Digimon Alpha kept as its pixel screen · signature: an ASCII field where noise resolves into lanes ending in the five real projects, with a pointer lens
  * axes: light/grotesk-sans/chromatic-violet · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P, a portfolio shows more than it argues; the hero field routes into the five shipped projects so the first screen says what gets built */
 /* Hallmark · waive 80 · the Digimon Alpha preview is the app's own pixel screen kept from the page · capturing /vpet/ shows an API offline error until the backend runs */
 /* Hallmark · reworded "Construyo productos digitales claros, funcionales y con una identidad que no se pierde entre plantillas." to "Construyo productos digitales claros y funcionales, del frontend a los datos." · 58 holds the hero to one sentence of twelve words */
-/* Hallmark · reworded "PROYECTOS" to "Trabajo seleccionado" and "STACK" to "Capacidades" · 54 turns each section's eyebrow into its heading */
+/* Hallmark · reworded "STACK" to "Capacidades" · 54 turns the section's eyebrow into its heading, the nav already calls it Capacidades */
 /* Hallmark · dismissed 28a · the lazy WorkRow thumbnails show only under 60rem, below a hero that fills the first screen */
 /* Hallmark · dropped "PORTAFOLIO / 2026", "FRONTEND / BACKEND / DATA" and the numbered section labels · 54 names them; the role lives in the hero sentence and the footer */
 @import url("https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@500&display=swap");
@@ -55,7 +55,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + var(--sp
 .work__title { margin-bottom: var(--space-2xl); }
 .work__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: start; }
 .work__preview { grid-column: 1 / span 7; position: sticky; top: calc(var(--nav-h) + var(--space-xl)); }
-.work__stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-paper-2); box-shadow: var(--shadow-card); }
+.work__stage { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-paper-2); box-shadow: var(--shadow-card); }
 .work__stage .shot { position: absolute; inset: 0; transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
 .js .work__stage .shot:not(.is-active) { opacity: 0; transform: translateY(var(--space-xs)); }
 .shot { margin: 0; overflow: hidden; background: var(--color-paper-3); }
@@ -114,8 +114,8 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + var(--sp
 .skills__list { margin: 0; padding: 0; list-style: none; counter-reset: capability; border-top: var(--rule-hair) solid var(--color-graphite-rule); }
 .skills__list > li { counter-increment: capability; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-graphite-rule); }
 .skills__list > li::before { content: counter(capability, decimal-leading-zero); grid-column: 1; color: var(--color-graphite-muted); font: 500 var(--text-sm)/1 var(--font-display); font-variant-numeric: tabular-nums; }
-.skills__list h3 { grid-column: 2 / span 6; max-width: none; color: var(--color-graphite-ink); font-size: var(--text-3xl); font-weight: 600; }
-.skills__list p { grid-column: 9 / -1; color: var(--color-graphite-muted); }
+.skills__list h3 { grid-column: 2 / span 5; max-width: none; color: var(--color-graphite-ink); font-size: var(--text-3xl); font-weight: 600; }
+.skills__list p { grid-column: 8 / -1; max-width: 48ch; color: var(--color-graphite-muted); font-size: var(--text-lg); line-height: 1.45; }
 
 /* Contact */
 .contact { padding-block: var(--section-gap) var(--section-gap-l); }
@@ -142,7 +142,8 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + var(--sp
 @media (max-width: 60rem) {
   .work__preview { display: none; }
   .work__list { grid-column: 1 / -1; }
-  .work-row__shot { display: block; aspect-ratio: 4 / 3; margin-bottom: var(--space-sm); border-radius: var(--radius-card); }
+  .work-row__shot { display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: var(--space-sm); border-radius: var(--radius-card); }
+  .work-row__shot.shot--supadupa > img { object-position: left top; }
   .about__statement, .about__copy, .contact__info, .contact__panel, .site-footer__mark, .site-footer__note { grid-column: 1 / -1; }
   .about__grid, .contact__grid { row-gap: var(--space-xl); }
   .skills__list > li { row-gap: var(--space-sm); }
