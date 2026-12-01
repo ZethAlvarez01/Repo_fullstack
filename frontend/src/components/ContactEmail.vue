@@ -44,7 +44,7 @@ async function enviar() {
     <label><span>Nombre</span><input v-model="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" maxlength="100" required></label>
     <label><span>Correo</span><input v-model="correo" name="correo" type="email" autocomplete="email" placeholder="nombre@correo.com" required></label>
     <label><span>Mensaje</span><textarea v-model="mensaje" name="mensaje" placeholder="Cuéntame sobre tu proyecto" maxlength="3000" required /></label>
-    <button class="key key--primary" type="submit" :disabled="enviando" :aria-busy="enviando ? 'true' : undefined">{{ enviando ? 'Enviando…' : 'Enviar mensaje' }}</button>
+    <button class="btn btn--solid" type="submit" :disabled="enviando" :aria-busy="enviando ? 'true' : undefined">{{ enviando ? 'Enviando…' : 'Enviar mensaje' }}</button>
     <p class="form-status" :class="{ success: exito, error: estado && !exito }" role="status">{{ estado }}</p>
   </form>
 </template>
@@ -52,19 +52,20 @@ async function enviar() {
 <style scoped>
 .contact-form { display: grid; gap: var(--space-lg); }
 .form-head { display: grid; gap: var(--space-2xs); }
+.form-head h3 { font-size: var(--text-2xl); font-weight: 600; letter-spacing: var(--tracking-display); }
 .form-head p { color: var(--color-muted); font-size: var(--text-sm); }
 .contact-form label { display: grid; gap: var(--space-xs); }
-.contact-form label > span { color: var(--color-ink-2); font: 500 var(--text-sm)/1.2 var(--font-display); }
+.contact-form label > span { color: var(--color-ink-2); font: 500 var(--text-sm)/1.2 var(--font-body); }
 .contact-form input, .contact-form textarea { width: 100%; min-height: 48px; padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-input); background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.4 var(--font-body); outline: 2px solid transparent; outline-offset: -2px; transition: background-color var(--dur-short) var(--ease-out); }
 .contact-form textarea { min-height: 136px; resize: vertical; }
 .contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--color-muted); }
 .contact-form input:hover, .contact-form textarea:hover { background: var(--color-paper-2); }
 .contact-form input:focus-visible, .contact-form textarea:focus-visible { outline-color: var(--color-focus); }
 .contact-form input:user-invalid, .contact-form textarea:user-invalid { border-color: var(--color-error); }
-.contact-form .key { justify-self: start; }
+.contact-form .btn { justify-self: start; }
 .form-status { min-height: 1lh; color: var(--color-muted); font-size: var(--text-sm); }
 .form-status.success { color: var(--color-success); }
 .form-status.error { color: var(--color-error); }
-@media (max-width: 40rem) { .contact-form .key { justify-self: stretch; } }
+@media (max-width: 40rem) { .contact-form .btn { justify-self: stretch; } }
 @media (prefers-reduced-motion: reduce) { .contact-form input, .contact-form textarea { transition: none; } }
 </style>

@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import ContactEmail from './components/ContactEmail.vue'
-import HeroField from './components/HeroField.vue'
+import ProjectCard from './components/ProjectCard.vue'
 import SiteHeader from './components/SiteHeader.vue'
-import WorkRow from './components/WorkRow.vue'
 import Whatsapp from './components/Whatsapp.vue'
 import luminaImage from './assets/projects/lumina-ribbon.png'
 import pulseImage from './assets/projects/pulse-race.png'
@@ -66,14 +65,7 @@ const projects: Project[] = [
   },
 ]
 
-const capabilities = [
-  { name: 'Frontend', text: 'Vue, TypeScript, interfaces responsivas y experiencias accesibles.' },
-  { name: 'Backend', text: 'APIs, servicios, autenticación y lógica de negocio mantenible.' },
-  { name: 'Data Science', text: 'Análisis, transformación y visualización de datos para tomar decisiones.' },
-  { name: 'Software Engineering', text: 'Arquitectura, pruebas, integración, despliegue y evolución de productos.' },
-]
-
-// Las mismas rutas que las filas, para el lienzo del hero y la vista previa.
+// Las mismas rutas que las tarjetas del mazo, para el abanico del hero.
 const routes: Record<string, string> = {
   lumina: '/lumina.html',
   pulse: '/pulse.html',
@@ -82,13 +74,26 @@ const routes: Record<string, string> = {
   supadupa: '/supadupa.html',
 }
 
-const activeProject = ref(projects[0].id)
+const fanOrder = ['lumina', 'pulse', 'lume', 'vpet', 'supadupa']
+const fanProjects = fanOrder.map((id) => projects.find((project) => project.id === id) as Project)
+
+const capabilities = [
+  { name: 'Frontend', text: 'Vue, TypeScript, interfaces responsivas y experiencias accesibles.' },
+  { name: 'Backend', text: 'APIs, servicios, autenticación y lógica de negocio mantenible.' },
+  { name: 'Data Science', text: 'Análisis, transformación y visualización de datos para tomar decisiones.' },
+  { name: 'Software Engineering', text: 'Arquitectura, pruebas, integración, despliegue y evolución de productos.' },
+]
+
 const scrollProgress = ref(0)
-let rowWatcher: IntersectionObserver | undefined
 let ticking = false
 
-function setActive(id: string) {
-  activeProject.value = id
+// El mundo que está justo bajo la barra le presta su color a la página.
+// elementFromPoint ve la tarjeta que de verdad está encima en el mazo.
+function updateWorld() {
+  const header = document.querySelector('.site-header')
+  const y = (header?.getBoundingClientRect().bottom ?? 72) + 96
+  const world = document.elementFromPoint(window.innerWidth / 2, y)?.closest<HTMLElement>('[data-world]')?.dataset.world
+  if (world && document.documentElement.dataset.world !== world) document.documentElement.dataset.world = world
 }
 
 function updateScroll() {
@@ -97,6 +102,7 @@ function updateScroll() {
   requestAnimationFrame(() => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight
     scrollProgress.value = maxScroll > 0 ? window.scrollY / maxScroll : 0
+    updateWorld()
     ticking = false
   })
 }
@@ -105,21 +111,11 @@ onMounted(() => {
   window.addEventListener('scroll', updateScroll, { passive: true })
   window.addEventListener('resize', updateScroll, { passive: true })
   updateScroll()
-
-  // La fila que cruza el centro de la pantalla manda la vista previa fija.
-  rowWatcher = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      const id = (entry.target as HTMLElement).dataset.project
-      if (entry.isIntersecting && id) setActive(id)
-    })
-  }, { rootMargin: '-45% 0px -45% 0px' })
-  document.querySelectorAll('[data-project]').forEach((row) => rowWatcher?.observe(row))
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', updateScroll)
   window.removeEventListener('resize', updateScroll)
-  rowWatcher?.disconnect()
 })
 </script>
 
@@ -129,53 +125,63 @@ onBeforeUnmount(() => {
   <SiteHeader />
 
   <main>
-    <section id="inicio" class="hero">
-      <HeroField :lanes="projects.map((project) => ({ name: project.name, href: routes[project.id] }))" />
-      <div class="container hero__inner">
-        <h1 class="hero__title" data-field-avoid>Zeth Alvarez</h1>
-        <div class="hero__foot">
-          <p class="lead" data-field-avoid>Construyo productos digitales claros y funcionales, del frontend a los datos.</p>
-          <a class="key key--primary" href="#proyectos" data-field-avoid="rail">Ver proyectos</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="proyectos" class="work">
-      <div class="container">
-        <h2 class="work__title">Proyectos</h2>
-
-        <div class="work__grid">
-          <div class="work__preview" aria-hidden="true">
-            <a class="work__stage cut" :href="routes[activeProject]" tabindex="-1">
-              <figure
-                v-for="project in projects"
-                :key="project.id"
-                class="shot"
-                :class="[`shot--${project.id}`, { 'is-active': activeProject === project.id }]"
-              >
-                <img v-if="project.image" :src="project.image" alt="" width="1600" height="1200">
-                <div v-else class="vpet-screen">
-                  <i class="vpet-digi vpet-digi-left" />
-                  <span class="vpet-signal"><i /><i /><i /></span>
-                  <i class="vpet-digi vpet-digi-right" />
-                  <small>beta link // ready</small>
-                </div>
-              </figure>
+    <section id="inicio" class="hero" data-world="home">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 class="hero__title">Zeth<br>Alvarez</h1>
+          <p class="lead">Software engineer en CDMX que construye con Vue, FastAPI y datos.</p>
+          <div class="hero__actions">
+            <a class="btn btn--solid" href="#proyectos">
+              Ver proyectos
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>
+            </a>
+            <a class="text-link" href="#contacto">
+              Escríbeme
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
             </a>
           </div>
-
-          <ol class="work__list">
-            <WorkRow :project="projects[0]" :active="activeProject === 'lumina'" href="/lumina.html" @activate="setActive" />
-            <WorkRow :project="projects[1]" :active="activeProject === 'pulse'" href="/pulse.html" @activate="setActive" />
-            <WorkRow :project="projects[2]" :active="activeProject === 'lume'" href="/lume.html" @activate="setActive" />
-            <WorkRow :project="projects[3]" :active="activeProject === 'vpet'" href="/vpet/" @activate="setActive" />
-            <WorkRow id="supadupa" :project="projects[4]" :active="activeProject === 'supadupa'" href="/supadupa.html" @activate="setActive" />
-          </ol>
         </div>
+
+        <nav class="fan" aria-label="Proyectos">
+          <!-- Orden del collage: SupaDupa, la única captura de sitio completa, va al centro y encima. -->
+          <a
+            v-for="(project, index) in fanProjects"
+            :key="project.id"
+            class="fan__card"
+            :class="`shot--${project.id}`"
+            :style="{ '--i': index }"
+            :href="routes[project.id]"
+            :aria-label="`Abrir ${project.name}`"
+          >
+            <img v-if="project.image" :src="project.image" alt="" width="1600" height="1200" :fetchpriority="project.id === 'supadupa' ? 'high' : undefined">
+            <span v-else class="pixel-screen" aria-hidden="true">
+              <i class="pixel-digi pixel-digi--left" />
+              <span class="pixel-signal"><i /><i /><i /></span>
+              <i class="pixel-digi pixel-digi--right" />
+              <small>beta link // ready</small>
+            </span>
+          </a>
+        </nav>
       </div>
     </section>
 
-    <section id="sobre-mi" class="about">
+    <section id="proyectos" class="work" data-world="paper">
+      <div class="container">
+        <div class="work__head">
+          <h2>Proyectos</h2>
+          <p class="lead">Cinco productos, cada uno con su propio color. La página cambia con ellos.</p>
+        </div>
+        <ol class="deck">
+          <ProjectCard :project="projects[0]" :index="0" href="/lumina.html" />
+          <ProjectCard :project="projects[1]" :index="1" href="/pulse.html" />
+          <ProjectCard :project="projects[2]" :index="2" href="/lume.html" />
+          <ProjectCard :project="projects[3]" :index="3" href="/vpet/" />
+          <ProjectCard id="supadupa" :project="projects[4]" :index="4" href="/supadupa.html" />
+        </ol>
+      </div>
+    </section>
+
+    <section id="sobre-mi" class="about" data-world="paper">
       <div class="container about__grid">
         <h2 class="about__statement">Ideas claras.<br>Código sólido.<br>Productos útiles.</h2>
         <div class="about__copy">
@@ -185,38 +191,35 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <section id="habilidades" class="skills">
+    <section id="habilidades" class="skills" data-world="paper">
       <div class="container">
         <h2 class="skills__title">Capacidades</h2>
-        <ol class="skills__list">
+        <ul class="skills__grid">
           <li v-for="capability in capabilities" :key="capability.name">
             <h3>{{ capability.name }}</h3>
             <p>{{ capability.text }}</p>
           </li>
-        </ol>
+        </ul>
       </div>
     </section>
 
-    <section id="contacto" class="contact">
+    <section id="contacto" class="contact" data-world="home">
       <div class="container contact__grid">
         <div class="contact__info">
           <h2>Hagamos algo útil.</h2>
-          <a class="email-link" href="mailto:zethalvarezh@hotmail.com">
-            <span>zethalvarezh@hotmail.com</span>
-            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
-          </a>
+          <a class="email-link" href="mailto:zethalvarezh@hotmail.com">zethalvarezh@hotmail.com</a>
         </div>
-        <div class="contact__panel cut">
+        <div class="contact__panel on-paper">
           <ContactEmail />
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" data-world="paper">
     <div class="container site-footer__inner">
       <p class="site-footer__mark">zeth.dev</p>
-      <p class="site-footer__note">Zeth Alvarez © 2026. Software engineer en CDMX.</p>
+      <p>Zeth Alvarez © 2026. Software engineer en CDMX.</p>
       <a class="site-footer__top" href="#inicio">Volver arriba</a>
     </div>
   </footer>
