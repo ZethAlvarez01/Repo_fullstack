@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { ArrowLeft, ArrowUp, CodeXml, Database, MessageCircle, PanelLeft, Sparkles, SquarePen, X } from '@lucide/vue'
 
 // Nexo responde desde un Worker de Cloudflare que habla con Ollama en la compu de Zeth.
 const API = '/api/nexo'
 const SLOW_HINT_MS = 4000
+const props = withDefaults(defineProps<{ floating?: boolean; visible?: boolean }>(), { visible: true })
+const emit = defineEmits<{ close: [] }>()
 
 type Pair = { user: string; reply: string; pending?: boolean; error?: boolean }
 type Thread = { id: number; title: string; messages: Pair[] }
@@ -19,29 +21,48 @@ const current = computed(() => threads.value.find(t => t.id === currentId.value)
 const draft = ref('')
 const input = ref<HTMLTextAreaElement>()
 const log = ref<HTMLElement>()
-const sidebar = ref(window.matchMedia('(min-width: 801px)').matches)
+const sidebar = ref(!props.floating && window.matchMedia('(min-width: 801px)').matches)
 const online = ref<boolean>() // undefined mientras se revisa
 const busy = ref(false)
 const slow = ref(false)
+let replyWhileHidden = false
 
 const statusLabel = computed(() =>
   online.value === undefined ? 'Conectando…' : online.value ? 'En línea' : 'Dormido')
 
-onMounted(checkStatus)
+watch(() => props.visible, (visible, _, onCleanup) => {
+  if (!visible) {
+    sidebar.value = false
+    return
+  }
+  const controller = new AbortController()
+  onCleanup(() => controller.abort())
+  if (!busy.value) checkStatus(controller.signal)
+  if (!props.floating) return
+  // beforetoggle ocurre antes de que el navegador muestre y mida el panel.
+  const frame = requestAnimationFrame(() => {
+    if (replyWhileHidden && log.value) log.value.scrollTop = log.value.scrollHeight
+    replyWhileHidden = false
+    if (window.matchMedia('(pointer: fine)').matches) input.value?.focus({ preventScroll: true })
+  })
+  onCleanup(() => cancelAnimationFrame(frame))
+}, { immediate: true })
 
-async function checkStatus() {
+async function checkStatus(signal: AbortSignal) {
   try {
-    const res = await fetch(`${API}/status`)
-    online.value = res.ok && (await res.json()).online === true
+    const res = await fetch(`${API}/status`, { signal })
+    const available = res.ok && (await res.json()).online === true
+    if (!signal.aborted && !busy.value) online.value = available
   } catch {
-    online.value = false
+    if (!signal.aborted && !busy.value) online.value = false
   }
 }
 
 function select(id?: number) {
+  if (props.floating) threads.value = []
   currentId.value = id
   draft.value = ''
-  if (window.matchMedia('(max-width: 800px)').matches) sidebar.value = false
+  if (props.floating || window.matchMedia('(max-width: 800px)').matches) sidebar.value = false
   focusComposer()
 }
 
@@ -53,6 +74,10 @@ async function focusComposer() {
 
 // Baja el chat mientras llega el texto, salvo que la persona haya subido a leer.
 async function followReply() {
+  if (!props.visible) {
+    replyWhileHidden = true
+    return
+  }
   const el = log.value
   if (!el) return
   const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 120
@@ -104,7 +129,7 @@ async function send(text: string) {
       const { value, done } = await reader.read()
       if (done) break
       pair.reply += value
-      followReply()
+      if (current.value === thread) followReply()
     }
     if (!pair.reply.trim()) {
       pair.reply = 'Nexo no respondió nada. Inténtalo de nuevo.'
@@ -119,8 +144,15 @@ async function send(text: string) {
     clearTimeout(slowTimer)
     pair.pending = false
     busy.value = false
-    focusComposer()
+    if (current.value === thread) followReply()
   }
+}
+
+function onEscape(event: KeyboardEvent) {
+  if (!sidebar.value) return
+  event.preventDefault()
+  sidebar.value = false
+  input.value?.focus()
 }
 
 function onEnter(event: KeyboardEvent) {
@@ -131,7 +163,7 @@ function onEnter(event: KeyboardEvent) {
 </script>
 
 <template>
-  <div class="chat-layout" @keydown.esc="sidebar = false">
+  <div class="chat-layout" :class="{ floating }" @keydown.esc="onEscape">
     <button v-if="sidebar" class="shade" aria-label="Cerrar historial" @click="sidebar = false"></button>
     <aside v-if="sidebar" id="history">
       <div class="aside-heading">
@@ -146,20 +178,22 @@ function onEnter(event: KeyboardEvent) {
           <MessageCircle :size="16" /> <span>{{ thread.title }}</span>
         </button>
       </div>
-      <a href="/#proyectos"><ArrowLeft :size="18" /> Volver al portafolio</a>
+      <a v-if="!floating" href="/#proyectos"><ArrowLeft :size="18" /> Volver al portafolio</a>
     </aside>
-    <main>
+    <div class="chat-main" :role="floating ? undefined : 'main'">
       <header>
-        <button aria-label="Mostrar u ocultar historial" :aria-expanded="sidebar" @click="sidebar = !sidebar"><PanelLeft :size="20"/></button>
+        <button v-if="!floating" aria-label="Mostrar u ocultar historial" :aria-expanded="sidebar" @click="sidebar = !sidebar"><PanelLeft :size="20"/></button>
         Nexo <span class="status" :data-online="online" role="status">{{ statusLabel }}</span>
-        <button class="start" aria-label="Nuevo chat" title="Nuevo chat" @click="select()"><SquarePen :size="20" /></button>
+        <button v-if="!floating || (current && !busy)" class="start" aria-label="Nuevo chat" title="Nuevo chat" @click="select()"><SquarePen :size="20" /></button>
+        <button v-if="floating" class="close" aria-label="Cerrar Nexo" title="Cerrar Nexo" @click="emit('close')"><X :size="21" /></button>
       </header>
       <div v-if="current" ref="log" class="log" role="log" aria-label="Mensajes" :aria-busy="busy">
         <div class="conversation">
           <div v-for="(pair, i) in current.messages" :key="i">
             <p class="question">{{ pair.user }}</p>
             <div class="answer">
-              <img src="/nexo.svg" alt="Nexo" width="28" height="28">
+              <span v-if="floating" class="nexo-mark" role="img" aria-label="Nexo"></span>
+              <img v-else src="/nexo.svg" alt="Nexo" width="28" height="28">
               <p v-if="pair.pending && !pair.reply" class="thinking">
                 {{ slow ? 'Despertando a Nexo… la primera respuesta puede tardar unos segundos.' : 'Pensando…' }}
               </p>
@@ -170,8 +204,9 @@ function onEnter(event: KeyboardEvent) {
       </div>
       <div class="composer" :class="{ welcome: !current }">
         <template v-if="!current">
-          <img src="/nexo.svg" alt="" width="64" height="64">
-          <h1>¿En qué te puedo ayudar?</h1>
+          <span v-if="floating" class="nexo-mark" aria-hidden="true"></span>
+          <img v-else src="/nexo.svg" alt="" width="64" height="64">
+          <component :is="floating ? 'h2' : 'h1'" class="welcome-title">¿En qué te puedo ayudar?</component>
           <p v-if="online === false" class="asleep">
             Nexo está dormido 😴 La computadora donde vive está apagada, así que quizá no responda.
           </p>
@@ -186,7 +221,9 @@ function onEnter(event: KeyboardEvent) {
           </button>
         </div>
       </div>
-      <footer>Nexo es un modelo de IA que corre en la computadora de Zeth y puede equivocarse. Los chats se borran al recargar.</footer>
-    </main>
+      <p class="chat-note">Nexo es un modelo de IA que corre en la computadora de Zeth y puede equivocarse. Los chats se borran al recargar.</p>
+    </div>
   </div>
 </template>
+
+<style scoped src="./chat.css"></style>

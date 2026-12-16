@@ -6,6 +6,7 @@ import CityMap from './components/CityMap.vue'
 import ProjectCard from './components/ProjectCard.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import SocialLinks from './components/SocialLinks.vue'
+import NexoWidget from './features/chat/NexoWidget.vue'
 import portrait from './assets/portfolio/zeth.webp'
 import lumina from './assets/portfolio/lumina.webp'
 import pulse from './assets/portfolio/pulse.webp'
@@ -21,7 +22,7 @@ const projects = [
   { name: 'Lúmina', category: 'Web', description: 'Portafolio de un estudio creativo', image: lumina, url: '/lumina.html' },
   { name: 'Lumé', category: 'Web', description: 'Espejo virtual para el cuidado de la piel', image: lume, url: '/lume.html' },
   { name: 'SupaDupa Soap', category: 'Web', description: 'Tienda de jabón termocrómico', image: soap, url: '/supadupa.html' },
-  { name: 'Nexo', category: 'IA', description: 'Prototipo de asistente conversacional', image: chat, url: '/chat/' },
+  { name: 'Nexo', category: 'IA', description: 'Asistente de IA con Ollama', image: chat, url: '/chat/' },
   { name: 'Digimon Alpha', category: 'Hardware', description: 'Conexión de mascotas virtuales por USB', image: vpet, url: '/vpet/' },
 ]
 const filtered = computed(() => projects.filter(p => selected.value === 'Todos' || p.category === selected.value))
@@ -127,4 +128,5 @@ const toolGroups = [
     <SocialLinks />
     <a href="#inicio">Volver arriba <ArrowUp :size="17" aria-hidden="true" /></a>
   </footer>
+  <NexoWidget />
 </template>

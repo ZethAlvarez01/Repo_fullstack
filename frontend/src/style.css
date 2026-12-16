@@ -85,7 +85,7 @@ h2 { font-size: clamp(38px, 3.6vw, 56px); line-height: 1.15; letter-spacing: -.0
 .skills li:active { background: var(--pill-color); color: white; }
 .email { display: inline-flex; align-items: center; gap: 8px; margin-block: 14px 34px; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -.03em; }
 footer { display: flex; justify-content: space-between; align-items: center; padding-block: 30px; font-size: 14px; }
-footer > a { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+footer > a { display: flex; gap: 8px; align-items: center; font-weight: 600; margin-right: max(0px, 100px - 6vw); }
 @media (max-width: 1050px) {
   .container { width: 89%; }
   .hero-inner { min-height: 430px; }
@@ -129,6 +129,8 @@ footer > a { display: flex; gap: 8px; align-items: center; font-weight: 600; }
 }
 @media (max-width: 530px) {
   .gallery { grid-template-columns: 1fr; }
+  footer p { width: 100%; }
+  footer .social { order: 0; width: auto; }
 }
 @media (max-width: 365px) {
   .primary { padding-inline: 12px; }
