@@ -34,6 +34,7 @@ header span { color: #c1abff; background: #262133; font-size: 12px; padding: 3px
 .status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .status[data-online="true"] { color: #8fe3b0; background: #1b2a22; }
 .status[data-online="false"] { color: #b4b4bd; background: #242428; }
+.status[data-source="cloud"] { color: #9cc4ff; background: #1a2333; }
 .start { margin-left: auto; }
 .composer, .conversation { width: min(760px, 91%); margin-inline: auto; }
 .welcome { text-align: center; margin-block: auto; padding-block: 26px 64px; }
@@ -74,6 +75,7 @@ form button:disabled { background: #9482c7; cursor: default; }
 .floating header { gap: 8px; padding-left: 20px; flex-shrink: 0; border-bottom: 1px solid #e6e6e4; }
 .floating .status { background: var(--paper); color: var(--muted); margin-right: auto; }
 .floating .status[data-online="true"] { color: #146640; background: #eaf8ef; }
+.floating .status[data-source="cloud"] { color: #1d4f91; background: #eaf1fb; }
 .floating header button:hover { background: var(--paper); }
 .floating .nexo-mark {
   display: inline-block;

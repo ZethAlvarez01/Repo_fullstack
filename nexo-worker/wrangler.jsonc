@@ -12,8 +12,16 @@
   "vars": {
     "OLLAMA_URL": "https://nexo-api.zethalvarezh.com",
     "MODEL": "nemotron-3.5-bolt:e4b",
-    "ALLOWED_ORIGINS": "https://zethalvarezh.com,https://www.zethalvarezh.com,http://localhost:5173"
+    "ALLOWED_ORIGINS": "https://zethalvarezh.com,https://www.zethalvarezh.com,http://localhost:5173",
+
+    // Respaldo cuando la compu está apagada. Pon "false" para volver a mostrar "dormido".
+    "CLOUD_FALLBACK": "true",
+    // Misma familia que el Nemotron local (Gemma 4). Lista de modelos: npx wrangler ai models list
+    "MODEL_CLOUD": "@cf/google/gemma-4-26b-a4b-it"
   },
+
+  // Acceso a los modelos de Cloudflare Workers AI (env.AI).
+  "ai": { "binding": "AI" },
 
   // Máximo 10 mensajes por minuto por IP.
   "ratelimits": [

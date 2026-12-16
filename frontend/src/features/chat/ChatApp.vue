@@ -2,7 +2,8 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { ArrowLeft, ArrowUp, CodeXml, Database, FileText, Mail, MessageCircle, PanelLeft, Sparkles, SquarePen, X } from '@lucide/vue'
 
-// Nexo responde desde un Worker de Cloudflare que habla con Ollama en la compu de Zeth.
+// Nexo responde desde un Worker de Cloudflare que habla con Ollama en la compu de Zeth,
+// o con un modelo de Cloudflare Workers AI cuando la compu está apagada.
 const API = '/api/nexo'
 const SLOW_HINT_MS = 4000
 const props = withDefaults(defineProps<{ floating?: boolean; visible?: boolean }>(), { visible: true })
@@ -45,12 +46,22 @@ const input = ref<HTMLTextAreaElement>()
 const log = ref<HTMLElement>()
 const sidebar = ref(!props.floating && window.matchMedia('(min-width: 801px)').matches)
 const online = ref<boolean>() // undefined mientras se revisa
+const source = ref<'local' | 'cloud'>() // dónde corre el modelo ahora mismo
 const busy = ref(false)
 const slow = ref(false)
 let replyWhileHidden = false
 
 const statusLabel = computed(() =>
-  online.value === undefined ? 'Conectando…' : online.value ? 'En línea' : 'Dormido')
+  online.value === undefined ? 'Conectando…'
+    : !online.value ? 'Dormido'
+    : source.value === 'cloud' ? 'En la nube' : 'En línea')
+const statusTitle = computed(() =>
+  source.value === 'cloud' ? 'La computadora de Zeth está apagada; Nexo responde desde la nube de Cloudflare.'
+    : online.value ? 'Nexo corre en la computadora de Zeth.' : undefined)
+
+function readSource(value: unknown) {
+  if (value === 'local' || value === 'cloud') source.value = value
+}
 
 watch(() => props.visible, (visible, _, onCleanup) => {
   if (!visible) {
@@ -73,8 +84,11 @@ watch(() => props.visible, (visible, _, onCleanup) => {
 async function checkStatus(signal: AbortSignal) {
   try {
     const res = await fetch(`${API}/status`, { signal })
-    const available = res.ok && (await res.json()).online === true
-    if (!signal.aborted && !busy.value) online.value = available
+    const data = res.ok ? await res.json() : {}
+    if (!signal.aborted && !busy.value) {
+      online.value = data.online === true
+      readSource(data.source)
+    }
   } catch {
     if (!signal.aborted && !busy.value) online.value = false
   }
@@ -146,6 +160,7 @@ async function send(text: string) {
     }
 
     online.value = true
+    readSource(res.headers.get('X-Nexo-Source'))
     const reader = res.body.pipeThrough(new TextDecoderStream()).getReader()
     for (;;) {
       const { value, done } = await reader.read()
@@ -205,7 +220,7 @@ function onEnter(event: KeyboardEvent) {
     <div class="chat-main" :role="floating ? undefined : 'main'">
       <header>
         <button v-if="!floating" aria-label="Mostrar u ocultar historial" :aria-expanded="sidebar" @click="sidebar = !sidebar"><PanelLeft :size="20"/></button>
-        Nexo <span class="status" :data-online="online" role="status">{{ statusLabel }}</span>
+        Nexo <span class="status" :data-online="online" :data-source="online ? source : undefined" :title="statusTitle" role="status">{{ statusLabel }}</span>
         <button v-if="!floating || (current && !busy)" class="start" aria-label="Nuevo chat" title="Nuevo chat" @click="select()"><SquarePen :size="20" /></button>
         <button v-if="floating" class="close" aria-label="Cerrar Nexo" title="Cerrar Nexo" @click="emit('close')"><X :size="21" /></button>
       </header>
@@ -247,6 +262,7 @@ function onEnter(event: KeyboardEvent) {
         <a href="#contacto" @click="emit('close')">Escríbele directamente a Zeth</a><br>
         Nexo es una IA y puede equivocarse. El chat se borra al recargar.
       </p>
+      <p v-else-if="source === 'cloud'" class="chat-note">Nexo es un modelo de IA y puede equivocarse. La computadora de Zeth está apagada, así que ahora responde desde la nube. Los chats se borran al recargar.</p>
       <p v-else class="chat-note">Nexo es un modelo de IA que corre en la computadora de Zeth y puede equivocarse. Los chats se borran al recargar.</p>
     </div>
   </div>
