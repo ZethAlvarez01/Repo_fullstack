@@ -16,6 +16,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         portfolio: fileURLToPath(new URL('./index.html', import.meta.url)),
+        f1: fileURLToPath(new URL('./f1/index.html', import.meta.url)),
         chat: fileURLToPath(new URL('./chat/index.html', import.meta.url)),
         vpet: fileURLToPath(new URL('./vpet/index.html', import.meta.url)),
         pulse: fileURLToPath(new URL('./pulse/index.html', import.meta.url)),

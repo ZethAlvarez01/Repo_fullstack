@@ -11,19 +11,55 @@ import portrait from './assets/portfolio/zeth.webp'
 import lumina from './assets/portfolio/lumina.webp'
 import pulse from './assets/portfolio/pulse.webp'
 import lume from './assets/portfolio/lume.webp'
-import soap from './assets/portfolio/supadupa.webp'
+import f1 from './assets/portfolio/f1.webp'
 import chat from './assets/portfolio/chat.webp'
 import vpet from './assets/portfolio/vpet.webp'
 
-const categories = ['Todos', 'Web', 'IA', 'Hardware']
+const categories = ['Todos', 'IA', 'Datos', 'Hardware', 'Web']
 const selected = ref('Todos')
 const projects = [
-  { name: 'Pulse Events', category: 'Web', description: 'Calendario de eventos deportivos', image: pulse, url: '/pulse/' },
-  { name: 'Lúmina', category: 'Web', description: 'Portafolio de un estudio creativo', image: lumina, url: '/lumina.html' },
-  { name: 'Lumé', category: 'Web', description: 'Espejo virtual para el cuidado de la piel', image: lume, url: '/lume.html' },
-  { name: 'SupaDupa Soap', category: 'Web', description: 'Tienda de jabón termocrómico', image: soap, url: '/supadupa.html' },
-  { name: 'Nexo', category: 'IA', description: 'Asistente de IA con Ollama', image: chat, url: '/chat/' },
-  { name: 'Digimon Alpha', category: 'Hardware', description: 'Conexión de mascotas virtuales por USB', image: vpet, url: '/vpet/' },
+  {
+    name: 'Nexo', category: 'IA', image: chat, url: '/chat/',
+    summary: 'Asistente de IA con un modelo local',
+    description: 'Nexo conecta una interfaz de chat con un modelo de lenguaje local mediante Cloudflare Workers.',
+    goal: 'Conservar el contexto de la conversación y mostrar cada respuesta mientras se genera.',
+    tools: ['Ollama', 'Cloudflare Workers', 'Vue', 'TypeScript'],
+  },
+  {
+    name: 'F1 Race Tracker', category: 'Datos', image: f1, url: '/f1/',
+    summary: 'Telemetría y análisis del ritmo de carrera',
+    description: 'La aplicación sincroniza posiciones GPS, tiempos por vuelta y paradas en boxes para reconstruir una carrera de Fórmula 1.',
+    goal: 'Comparar el ritmo de cuatro pilotos e identificar cambios de posición en pista.',
+    tools: ['Python', 'PostgreSQL', 'FastAPI', 'OpenF1', 'Canvas'],
+  },
+  {
+    name: 'Digimon Alpha', category: 'Hardware', image: vpet, url: '/vpet/',
+    summary: 'Integración de dispositivos V-Pet por USB',
+    description: 'Un adaptador basado en Arduino conecta los V-Pet al navegador. Las fichas de Digimon se consultan en MongoDB.',
+    goal: 'Conectar mascotas virtuales físicas con rivales digitales para disputar batallas desde la web.',
+    tools: ['Arduino', 'WebUSB', 'MongoDB', 'FastAPI', 'Vue'],
+  },
+  {
+    name: 'Lumé', category: 'Web', image: lume, url: '/lume.html',
+    summary: 'Espejo virtual para el cuidado de la piel',
+    description: 'El sitio convierte la cámara del dispositivo en un espejo interactivo cuando la persona autoriza su uso.',
+    goal: 'Facilitar el seguimiento de una rutina de cuidado facial sin salir del navegador.',
+    tools: ['Vue', 'JavaScript', 'MediaDevices API'],
+  },
+  {
+    name: 'Pulse Events', category: 'Web', image: pulse, url: '/pulse/',
+    summary: 'Agenda de eventos deportivos en CDMX',
+    description: 'El sitio de una productora deportiva reúne experiencias anteriores, próximos eventos y su proceso de organización.',
+    goal: 'Ayudar a los participantes a elegir un evento y a las marcas a planear el suyo.',
+    tools: ['Vue', 'TypeScript', 'CSS'],
+  },
+  {
+    name: 'Lúmina', category: 'Web', image: lumina, url: '/lumina.html',
+    summary: 'Portafolio interactivo de un estudio creativo',
+    description: 'El estudio presenta su trabajo de identidad visual y diseño digital con animaciones que acompañan el desplazamiento.',
+    goal: 'Mostrar el estilo del estudio y facilitar el contacto con clientes potenciales.',
+    tools: ['Vue', 'JavaScript', 'CSS', 'Intersection Observer'],
+  },
 ]
 const filtered = computed(() => projects.filter(p => selected.value === 'Todos' || p.category === selected.value))
 const documents = [

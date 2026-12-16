@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Race Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./estilos.css">
+
+    <link rel="icon" href="/zeth.svg" type="image/svg+xml">
+    <script type="module" src="./carrera.js"></script>
+</head>
+<body>
+
+    <!-- ============ BARRA SUPERIOR ============ -->
+    <header class="barra">
+        <a class="volver" href="/#proyectos" aria-label="Volver al portafolio" title="Volver al portafolio">←</a>
+        <div class="marca">
+            <span class="marca-raya"></span>
+            <span class="marca-texto">RACE<b>TRACKER</b></span>
+        </div>
+
+        <div class="evento">
+            <img id="bandera" class="evento-bandera" alt="" hidden>
+            <div>
+                <div id="evento-nombre" class="evento-nombre">Cargando…</div>
+                <div id="evento-detalle" class="evento-detalle"></div>
+            </div>
+        </div>
+
+        <div class="estado">
+            <div id="estado-pista" class="pill pill-verde">PISTA LIBRE</div>
+            <div class="contador">
+                <span class="contador-etiqueta">VUELTA</span>
+                <span id="vuelta-actual" class="contador-valor">–</span>
+                <span id="vuelta-total" class="contador-total">/ –</span>
+            </div>
+            <div class="contador">
+                <span class="contador-etiqueta">TIEMPO</span>
+                <span id="reloj" class="contador-valor mono">0:00:00</span>
+            </div>
+        </div>
+    </header>
+
+    <dialog id="analisis" aria-labelledby="titulo-analisis">
+        <form method="dialog"><button aria-label="Cerrar comparativa">×</button></form>
+        <h2 id="titulo-analisis">Ritmo de carrera</h2>
+        <p>Comparativa de la carrera completa, ordenada por tiempo promedio.</p>
+        <table>
+            <thead><tr><th>Piloto</th><th>Vueltas</th><th>Promedio</th><th>Mejor vuelta</th></tr></thead>
+            <tbody id="resultados"></tbody>
+        </table>
+        <p>El cálculo en PostgreSQL excluye las vueltas sin tiempo válido y aquellas con parada en boxes. Los tiempos se expresan en minutos, segundos y milésimas.</p>
+        <p>Datos de <a href="https://openf1.org/" target="_blank" rel="noopener noreferrer">OpenF1</a>.</p>
+    </dialog>
+
+    <!-- ============ CONTENIDO ============ -->
+    <main class="contenido">
+
+        <aside class="lateral">
+            <section class="panel">
+                <div class="titulo-tabla">
+                    <h2 class="panel-titulo">Clasificación</h2>
+                    <button id="comparar" aria-haspopup="dialog" disabled>Comparar ritmo</button>
+                </div>
+                <ol id="tabla" class="tabla"></ol>
+            </section>
+
+            <section class="panel panel-mensajes">
+                <h2 class="panel-titulo">Dirección de carrera</h2>
+                <ul id="mensajes" class="mensajes"></ul>
+            </section>
+        </aside>
+
+        <section class="mapa">
+            <!-- dos canvas encimados: abajo la pista (fija), arriba los autos (animados) -->
+            <canvas id="capa-pista"></canvas>
+            <canvas id="capa-autos"></canvas>
+
+            <div id="cargando" class="cargando">
+                <div class="cargando-luces">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="cargando-titulo">Cargando datos de la carrera</div>
+                <a id="reintentar" href="./" hidden>Reintentar</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ CONTROLES ============ -->
+    <footer class="controles">
+        <button id="btn-play" class="btn-play" title="Reproducir / pausar (espacio)" disabled>
+            <svg id="icono-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+            <svg id="icono-pausa" viewBox="0 0 24 24" hidden><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+        </button>
+
+        <div class="linea-tiempo">
+            <input id="barra-tiempo" type="range" aria-label="Tiempo de carrera en segundos" min="0" max="1" step="0.1" value="0" disabled>
+            <div id="marcas-vueltas" class="marcas-vueltas"></div>
+        </div>
+
+        <div id="velocidades" class="velocidades">
+            <button data-vel="1">1×</button>
+            <button data-vel="5">5×</button>
+            <button data-vel="10" class="activo">10×</button>
+            <button data-vel="30">30×</button>
+            <button data-vel="60">60×</button>
+        </div>
+    </footer>
+
+</body>
+</html>
