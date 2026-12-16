@@ -10,7 +10,7 @@
 //   GET  /api/nexo/status  → { online: true | false }
 
 const SYSTEM_PROMPT = `Eres Nexo, un asistente de IA de uso general. Vives en el portafolio web de Zeth y corres como un modelo local en su computadora, pero puedes ayudar con cualquier tema: programación, explicaciones, ideas, redacción, estudio o lo que te pregunten.
-Responde en español, con un tono amable y directo. No seas breve, da todos los detalles posibles, se un experto en el tema que te pregunten.
+Responde en español, con un tono amable y directo. No seas breve, da todos los detalles posibles, sé un experto en el tema que te pregunten.
 Si no sabes algo, dilo.
 No hables de la vida personal de Zeth ni inventes datos sobre él; si te preguntan, di amablemente que de eso no puedes hablar.
 El chat muestra texto plano: no uses Markdown. Nada de asteriscos, almohadillas, guiones bajos para dar formato, tablas ni bloques de código con comillas invertidas.
@@ -18,8 +18,9 @@ Si necesitas una lista, escribe cada punto en su propia línea empezando con un 
 
 const MAX_MESSAGES = 20; // solo se mandan los últimos N mensajes al modelo
 const MAX_CHARS_PER_MESSAGE = 4000; // igual que el maxlength del textarea
-const MAX_TOTAL_CHARS = 16000;
-const MAX_REPLY_TOKENS = 800;
+const MAX_CHARS_PER_REPLY = 16000; // las respuestas anteriores de Nexo que el chat reenvía como historial
+const MAX_TOTAL_CHARS = 40000; // ~10k tokens; si se pasa, se dejan fuera los mensajes más viejos
+const MAX_REPLY_TOKENS = 2000; // ~1400 palabras; el prompt pide respuestas detalladas
 const UPSTREAM_TIMEOUT_MS = 60_000; // tiempo máximo para que el modelo empiece a responder (cargarlo en memoria tarda)
 
 const SLEEPING_MESSAGE = 'Nexo está dormido 😴 La computadora donde vive está apagada. Inténtalo más tarde.';
@@ -119,24 +120,28 @@ function validateMessages(messages) {
   }
 
   const recent = messages.slice(-MAX_MESSAGES);
-  let total = 0;
 
   for (const m of recent) {
     if (!m || (m.role !== 'user' && m.role !== 'assistant') || typeof m.content !== 'string') {
       return { error: 'Cada mensaje necesita role ("user" o "assistant") y content (texto).' };
     }
-    if (m.content.length > MAX_CHARS_PER_MESSAGE) {
+    const limit = m.role === 'user' ? MAX_CHARS_PER_MESSAGE : MAX_CHARS_PER_REPLY;
+    if (m.content.length > limit) {
       return { error: `Cada mensaje puede tener como máximo ${MAX_CHARS_PER_MESSAGE} caracteres.` };
     }
-    total += m.content.length;
   }
 
-  if (total > MAX_TOTAL_CHARS) {
-    return { error: 'La conversación es demasiado larga. Empieza un chat nuevo.' };
-  }
   if (recent.at(-1).role !== 'user') {
     return { error: 'El último mensaje debe ser del usuario.' };
   }
+
+  // Si la conversación es muy larga, se quedan fuera los mensajes más viejos
+  // (el modelo "olvida" el principio) en lugar de rechazar la pregunta.
+  let total = recent.reduce((sum, m) => sum + m.content.length, 0);
+  while (total > MAX_TOTAL_CHARS && recent.length > 1) {
+    total -= recent.shift().content.length;
+  }
+  while (recent[0].role !== 'user') recent.shift();
 
   return { messages: recent.map(({ role, content }) => ({ role, content })) };
 }
