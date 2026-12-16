@@ -1,48 +1,29 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { ArrowUpRight } from '@lucide/vue'
 
-defineOptions({ inheritAttrs: false })
-
-const props = defineProps<{
-  project: {
-    id: string
-    name: string
-    kind: string
-    text: string
-    stack: string
-    image?: string
-    alt?: string
-  }
-  index: number
+defineProps<{
+  project: { name: string; url: string; image: string; description: string }
 }>()
-
-const tags = computed(() => props.project.stack.split(',').map((tag) => tag.trim()))
 </script>
 
 <template>
-  <li class="deck__item" :style="{ '--i': index }">
-    <a v-bind="$attrs" class="deck-card" :data-world="project.id">
-      <div class="deck-card__info">
-        <h3>{{ project.name }}</h3>
-        <p class="deck-card__kind">{{ project.kind }}</p>
-        <p class="deck-card__text">{{ project.text }}</p>
-        <ul class="deck-card__tags" aria-label="Tecnologías">
-          <li v-for="tag in tags" :key="tag">{{ tag }}</li>
-        </ul>
-        <span class="deck-card__cta">
-          Ver proyecto
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
-        </span>
+  <li>
+    <a :href="project.url">
+      <div class="cover">
+        <img :src="project.image" alt="" width="508" height="508" loading="lazy" />
       </div>
-      <figure class="deck-card__shot" :class="`shot--${project.id}`">
-        <img v-if="project.image" :src="project.image" :alt="project.alt" width="1600" height="1200" loading="lazy">
-        <div v-else class="pixel-screen" role="img" :aria-label="`Vista previa del proyecto ${project.name}`">
-          <i class="pixel-digi pixel-digi--left" />
-          <span class="pixel-signal"><i /><i /><i /></span>
-          <i class="pixel-digi pixel-digi--right" />
-          <small>beta link // ready</small>
-        </div>
-      </figure>
+      <h3>{{ project.name }}<ArrowUpRight :size="22" :stroke-width="1.7" aria-hidden="true" /></h3>
+      <p>{{ project.description }}</p>
     </a>
   </li>
 </template>
+
+<style scoped>
+a { display: block; }
+.cover { background: #f4f4f4; overflow: hidden; }
+img { display: block; width: 100%; height: auto; transition: transform .45s ease; }
+h3 { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 4px; font-size: 22px; letter-spacing: -.04em; font-weight: 650; }
+p { color: #606060; font-size: 15px; }
+a:is(:hover, :focus-visible) img { transform: scale(1.045); }
+a:is(:hover, :focus-visible) svg { color: var(--accent); }
+</style>

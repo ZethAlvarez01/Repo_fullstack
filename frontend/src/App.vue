@@ -1,221 +1,122 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted } from 'vue'
+import { computed, ref } from 'vue'
+import { ArrowDown, ArrowUp, ArrowUpRight, Download, MapPin } from '@lucide/vue'
 import ContactEmail from './components/ContactEmail.vue'
+import CityMap from './components/CityMap.vue'
 import ProjectCard from './components/ProjectCard.vue'
 import SiteHeader from './components/SiteHeader.vue'
-import Whatsapp from './components/Whatsapp.vue'
-import luminaImage from './assets/projects/lumina-ribbon.png'
-import pulseImage from './assets/projects/pulse-race.png'
-import lumeImage from './assets/projects/lume-beauty.png'
-import supadupaImage from './assets/projects/supadupa-soap.png'
+import SocialLinks from './components/SocialLinks.vue'
+import portrait from './assets/portfolio/zeth.webp'
+import lumina from './assets/portfolio/lumina.webp'
+import pulse from './assets/portfolio/pulse.webp'
+import lume from './assets/portfolio/lume.webp'
+import soap from './assets/portfolio/supadupa.webp'
+import chat from './assets/portfolio/chat.webp'
+import vpet from './assets/portfolio/vpet.webp'
 
-type Project = {
-  id: string
-  name: string
-  kind: string
-  text: string
-  stack: string
-  image?: string
-  alt?: string
-}
-
-const projects: Project[] = [
-  {
-    id: 'lumina',
-    name: 'Lúmina',
-    kind: 'Estudio digital',
-    text: 'Una experiencia editorial inmersiva donde la identidad y la tecnología construyen una atmósfera propia.',
-    stack: 'Vue, interacción, UI',
-    image: luminaImage,
-    alt: 'Vista previa del proyecto Lúmina',
-  },
-  {
-    id: 'pulse',
-    name: 'Pulse Events',
-    kind: 'Eventos deportivos',
-    text: 'Una plataforma deportiva dinámica con recorridos, eventos anteriores y próximas experiencias.',
-    stack: 'Vue, scroll, experiencia web',
-    image: pulseImage,
-    alt: 'Vista previa del proyecto Pulse Events',
-  },
-  {
-    id: 'lume',
-    name: 'Lumé',
-    kind: 'Belleza consciente',
-    text: 'Una experiencia delicada de autocuidado con un espejo interactivo que utiliza la cámara del dispositivo.',
-    stack: 'Vue, cámara, experiencia web',
-    image: lumeImage,
-    alt: 'Vista previa del proyecto Lumé',
-  },
-  {
-    id: 'vpet',
-    name: 'Digimon Alpha',
-    kind: 'Hardware y web',
-    text: 'Batallas reales entre V-Pets y rivales web mediante Beta Link, WebUSB y protocolos de distintas familias.',
-    stack: 'Vue, WebUSB, FastAPI',
-  },
-  {
-    id: 'supadupa',
-    name: 'SupaDupa Soap',
-    kind: 'Producto escolar',
-    text: 'Una experiencia de marca para un jabón termocrómico con empaque plantable, instructivo y compra simulada.',
-    stack: 'Vue, identidad, e-commerce',
-    image: supadupaImage,
-    alt: 'Vista previa del proyecto SupaDupa Soap',
-  },
+const categories = ['Todos', 'Web', 'IA', 'Hardware']
+const selected = ref('Todos')
+const projects = [
+  { name: 'Pulse Events', category: 'Web', description: 'Calendario de eventos deportivos', image: pulse, url: '/pulse/' },
+  { name: 'Lúmina', category: 'Web', description: 'Portafolio de un estudio creativo', image: lumina, url: '/lumina.html' },
+  { name: 'Lumé', category: 'Web', description: 'Espejo virtual para el cuidado de la piel', image: lume, url: '/lume.html' },
+  { name: 'SupaDupa Soap', category: 'Web', description: 'Tienda de jabón termocrómico', image: soap, url: '/supadupa.html' },
+  { name: 'Nexo', category: 'IA', description: 'Prototipo de asistente conversacional', image: chat, url: '/chat/' },
+  { name: 'Digimon Alpha', category: 'Hardware', description: 'Conexión de mascotas virtuales por USB', image: vpet, url: '/vpet/' },
 ]
-
-// Las mismas rutas que las tarjetas del mazo, para el abanico del hero.
-const routes: Record<string, string> = {
-  lumina: '/lumina.html',
-  pulse: '/pulse.html',
-  lume: '/lume.html',
-  vpet: '/vpet/',
-  supadupa: '/supadupa.html',
-}
-
-const fanOrder = ['lumina', 'pulse', 'lume', 'vpet', 'supadupa']
-const fanProjects = fanOrder.map((id) => projects.find((project) => project.id === id) as Project)
-
-const capabilities = [
-  { name: 'Frontend', text: 'Vue, TypeScript, interfaces responsivas y experiencias accesibles.' },
-  { name: 'Backend', text: 'APIs, servicios, autenticación y lógica de negocio mantenible.' },
-  { name: 'Data Science', text: 'Análisis, transformación y visualización de datos para tomar decisiones.' },
-  { name: 'Software Engineering', text: 'Arquitectura, pruebas, integración, despliegue y evolución de productos.' },
-]
-
-let ticking = false
-
-// El mundo que está justo bajo la barra le presta su color a la página.
-// elementFromPoint ve la tarjeta que de verdad está encima en el mazo.
-function updateWorld() {
-  const header = document.querySelector('.site-header')
-  const y = (header?.getBoundingClientRect().bottom ?? 72) + 96
-  const world = document.elementFromPoint(window.innerWidth / 2, y)?.closest<HTMLElement>('[data-world]')?.dataset.world
-  if (world && document.documentElement.dataset.world !== world) document.documentElement.dataset.world = world
-}
-
-function updateScroll() {
-  if (ticking) return
-  ticking = true
-  requestAnimationFrame(() => {
-    updateWorld()
-    ticking = false
-  })
-}
-
-onMounted(() => {
-  window.addEventListener('scroll', updateScroll, { passive: true })
-  window.addEventListener('resize', updateScroll, { passive: true })
-  updateScroll()
-})
-
-onBeforeUnmount(() => {
-  window.removeEventListener('scroll', updateScroll)
-  window.removeEventListener('resize', updateScroll)
-})
+const filtered = computed(() => projects.filter(p => selected.value === 'Todos' || p.category === selected.value))
 </script>
 
 <template>
   <a class="skip" href="#proyectos">Saltar a los proyectos</a>
   <SiteHeader />
-
   <main>
-    <section id="inicio" class="hero" data-world="home">
-      <div class="container hero__grid">
-        <div class="hero__text">
-          <h1 class="hero__title">Zeth<br>Alvarez</h1>
-          <p class="lead">Software engineer en CDMX que construye con Vue, FastAPI y datos.</p>
-          <div class="hero__actions">
-            <a class="btn btn--solid" href="#proyectos">
-              Ver proyectos
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>
-            </a>
-            <a class="text-link" href="#contacto">
-              Escríbeme
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+    <section id="inicio" class="hero">
+      <div class="container hero-inner">
+        <div class="intro">
+          <p class="hello">Hola, soy</p>
+          <h1>Zeth Álvarez<span>.</span></h1>
+          <p class="role">Ingeniero de software y datos</p>
+          <a class="location" href="#mapa"><MapPin :size="18" aria-hidden="true" />Ciudad de México</a>
+          <div class="actions">
+            <a class="primary" href="#proyectos">Ver proyectos <ArrowDown :size="18" aria-hidden="true" /></a>
+            <a class="text-link" href="/Zeth-Alvarez-CV.pdf" download title="CV en inglés, PDF">Descargar CV <Download :size="17" aria-hidden="true" /></a>
+          </div>
+        </div>
+        <div class="portrait">
+          <img :src="portrait" alt="Zeth Álvarez con gorra y audífonos" width="1254" height="1254" fetchpriority="high">
+          <svg class="rays" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true">
+            <path d="M9 37Q12 22 17 9M30 48Q44 30 61 17M43 68Q56 62 74 61"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <section id="proyectos" class="container section">
+      <div class="gallery-heading">
+        <h2>Proyectos<span>.</span></h2>
+        <div class="filters" role="group" aria-label="Filtrar proyectos">
+          <button v-for="category in categories" :key="category" type="button" :aria-pressed="category === selected" @click="selected = category">{{ category }}</button>
+        </div>
+      </div>
+      <ul class="gallery" aria-live="polite">
+        <ProjectCard v-for="project in filtered" :key="project.url" :project="project" />
+      </ul>
+    </section>
+    <section id="sobre-mi" class="about">
+      <div class="container section split">
+        <div>
+          <h2>Sobre mí<span>.</span></h2>
+          <a class="text-link" href="https://github.com/ZethAlvarez01" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight :size="18" /></a>
+        </div>
+        <div class="bio">
+          <p>Soy Zeth Álvarez Hernández, ingeniero en Sistemas Computacionales por la ESCOM del IPN. Llevo más de cinco años desarrollando software y automatizando procesos de datos.</p>
+          <p>Trabajo con las personas que usan el software para entender qué les quita tiempo. En Walmart México desarrollé un sistema para validar documentos y generar órdenes de compra cuando el equipo las necesitaba.</p>
+          <p>En mis proyectos personales proceso datos de Fórmula 1 con Python y PostgreSQL. También desarrollo sistemas de IA que responden preguntas a partir de documentos.</p>
+        </div>
+      </div>
+    </section>
+    <section id="habilidades" class="container section split">
+      <h2>Experiencia<span>.</span></h2>
+      <div class="timeline">
+        <article>
+          <p>2021 — 2026</p>
+          <h3>Walmart México</h3>
+          <strong>Data Wrangler y Tech Lead</strong>
+          <p>Migré procesos de Alteryx a Python y reduje de 3 horas a 20 minutos una tarea manual de datos. Con Dataiku, las consultas para órdenes de compra pasaron de 30 minutos a entre 3 y 5 minutos.</p>
+        </article>
+        <article>
+          <p>2020 — 2021</p>
+          <h3>Polimentes</h3>
+          <strong>Desarrollador frontend</strong>
+          <p>Desarrollé interfaces y componentes reutilizables con Angular y TypeScript e integré servicios REST.</p>
+        </article>
+        <div class="skills">
+          <h3>Herramientas</h3>
+          <p><strong>Datos</strong> Python, SQL, BigQuery, Airflow y Dataiku</p>
+          <p><strong>Web</strong> Vue, TypeScript, FastAPI y MongoDB</p>
+          <p><strong>IA</strong> RAG, búsqueda vectorial y modelos de lenguaje</p>
+        </div>
+      </div>
+    </section>
+    <section id="contacto" class="contact">
+      <div class="container section split">
+        <div>
+          <h2>Contacto<span>.</span></h2>
+          <a class="email" href="mailto:zethalvarezh@hotmail.com">zethalvarezh@hotmail.com <ArrowUpRight :size="20" /></a>
+          <div id="mapa">
+            <CityMap />
+            <a class="location" href="https://www.google.com/maps/search/?api=1&amp;query=Ciudad+de+Mexico" target="_blank" rel="noopener noreferrer">
+              <MapPin :size="17" aria-hidden="true"/> Ciudad de México <ArrowUpRight :size="16" aria-hidden="true"/>
             </a>
           </div>
         </div>
-
-        <nav class="fan" aria-label="Proyectos">
-          <!-- Orden del collage: SupaDupa, la única captura de sitio completa, va al centro y encima. -->
-          <a
-            v-for="(project, index) in fanProjects"
-            :key="project.id"
-            class="fan__card"
-            :class="`shot--${project.id}`"
-            :style="{ '--i': index }"
-            :href="routes[project.id]"
-            :aria-label="`Abrir ${project.name}`"
-          >
-            <img v-if="project.image" :src="project.image" alt="" width="1600" height="1200" :fetchpriority="project.id === 'supadupa' ? 'high' : undefined">
-            <span v-else class="pixel-screen" aria-hidden="true">
-              <i class="pixel-digi pixel-digi--left" />
-              <span class="pixel-signal"><i /><i /><i /></span>
-              <i class="pixel-digi pixel-digi--right" />
-              <small>beta link // ready</small>
-            </span>
-          </a>
-        </nav>
-      </div>
-    </section>
-
-    <section id="proyectos" class="work">
-      <div class="container">
-        <h2 class="work__head" data-world="home">Proyectos</h2>
-        <ol class="deck">
-          <ProjectCard :project="projects[0]" :index="0" href="/lumina.html" />
-          <ProjectCard :project="projects[1]" :index="1" href="/pulse.html" />
-          <ProjectCard :project="projects[2]" :index="2" href="/lume.html" />
-          <ProjectCard :project="projects[3]" :index="3" href="/vpet/" />
-          <ProjectCard id="supadupa" :project="projects[4]" :index="4" href="/supadupa.html" />
-        </ol>
-      </div>
-    </section>
-
-    <section id="sobre-mi" class="about" data-world="paper">
-      <div class="container about__grid">
-        <h2 class="about__statement">Ideas claras.<br>Código sólido.<br>Productos útiles.</h2>
-        <div class="about__copy">
-          <p>Soy desarrollador de software enfocado en convertir necesidades reales en interfaces, servicios y sistemas que se sienten simples al usarlos.</p>
-          <p>Trabajo desde la experiencia visual hasta la arquitectura, los datos y la entrega del producto.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="habilidades" class="skills" data-world="paper">
-      <div class="container">
-        <h2 class="skills__title">Capacidades</h2>
-        <ul class="skills__list">
-          <li v-for="capability in capabilities" :key="capability.name">
-            <h3>{{ capability.name }}</h3>
-            <p>{{ capability.text }}</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="contacto" class="contact" data-world="home">
-      <div class="container contact__grid">
-        <div class="contact__info">
-          <h2>Hagamos algo útil.</h2>
-          <a class="email-link" href="mailto:zethalvarezh@hotmail.com">zethalvarezh@hotmail.com</a>
-        </div>
-        <div class="contact__panel on-paper">
-          <ContactEmail />
-        </div>
+        <ContactEmail />
       </div>
     </section>
   </main>
-
-  <footer class="site-footer" data-world="paper">
-    <div class="container site-footer__inner">
-      <p class="site-footer__mark">zeth.dev</p>
-      <p>Zeth Alvarez © 2026. Software engineer en CDMX.</p>
-      <a class="site-footer__top" href="#inicio">Volver arriba</a>
-    </div>
+  <footer class="container">
+    <p>© {{ new Date().getFullYear() }} Zeth Álvarez</p>
+    <SocialLinks />
+    <a href="#inicio">Volver arriba <ArrowUp :size="17" aria-hidden="true" /></a>
   </footer>
-
-  <Whatsapp />
 </template>

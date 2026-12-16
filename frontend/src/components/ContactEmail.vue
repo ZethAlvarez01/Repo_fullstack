@@ -1,71 +1,134 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { nextTick, reactive, ref } from 'vue'
+import { ArrowUpRight, Check, LoaderCircle } from '@lucide/vue'
 
-const nombre = ref('')
-const correo = ref('')
-const mensaje = ref('')
-const enviando = ref(false)
-const estado = ref('')
-const exito = ref(false)
 const apiUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+const form = ref<HTMLFormElement>()
+const confirmation = ref<HTMLElement>()
+const status = ref<'idle' | 'sending' | 'sent' | 'failed'>('idle')
+const fields = [
+  { name: 'nombre', label: 'Nombre', placeholder: 'Tu nombre', limit: 100 },
+  { name: 'correo', label: 'Correo', placeholder: 'nombre@correo.com', limit: 254 },
+  { name: 'mensaje', label: 'Mensaje', placeholder: 'Cuéntame sobre tu proyecto', limit: 3000 },
+] as const
+type Field = typeof fields[number]['name']
+const values = reactive({ nombre: '', correo: '', mensaje: '' })
+const errors = reactive<Partial<Record<Field, string>>>({})
+
+function validate(name: Field) {
+  const value = values[name].trim()
+  if (!value) {
+    errors[name] = { nombre: 'Escribe tu nombre.', correo: 'Escribe tu correo.', mensaje: 'Escribe un mensaje.' }[name]
+  } else if (name === 'correo' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    errors[name] = 'Revisa el correo. Usa un formato como nombre@ejemplo.com.'
+  } else {
+    delete errors[name]
+  }
+}
+
+function edit(name: Field, event: Event) {
+  values[name] = (event.target as HTMLInputElement | HTMLTextAreaElement).value
+  if (status.value === 'failed') status.value = 'idle'
+  if (errors[name]) validate(name)
+}
+
+async function focusError() {
+  await nextTick()
+  form.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+}
 
 async function enviar() {
-  enviando.value = true
-  estado.value = ''
-  exito.value = false
+  if (status.value === 'sending') return
+  status.value = 'idle'
+  fields.forEach(({ name }) => validate(name))
+  if (Object.keys(errors).length) return focusError()
 
+  status.value = 'sending'
   try {
     if (!apiUrl) throw new Error('API no configurada')
-    const respuesta = await fetch(`${apiUrl}/contacto`, {
+    const response = await fetch(`${apiUrl}/contacto`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nombre: nombre.value, correo: correo.value, mensaje: mensaje.value }),
+      body: JSON.stringify({
+        nombre: values.nombre.trim(), correo: values.correo.trim(), mensaje: values.mensaje.trim(),
+      }),
+      signal: AbortSignal.timeout(45000),
     })
-    if (!respuesta.ok) throw new Error('Error al enviar')
-    estado.value = 'Mensaje enviado. Te responderé pronto.'
-    exito.value = true
-    nombre.value = ''
-    correo.value = ''
-    mensaje.value = ''
+    if (response.status === 422) {
+      const { detail } = await response.json()
+      if (Array.isArray(detail) && detail.some(issue => issue.loc?.includes('correo'))) {
+        errors.correo = 'Revisa la dirección de correo antes de volver a enviar.'
+        status.value = 'idle'
+        return focusError()
+      }
+    }
+    if (!response.ok) throw new Error('Error al enviar')
+    status.value = 'sent'
+    values.nombre = values.correo = values.mensaje = ''
+    await nextTick()
+    confirmation.value?.focus()
   } catch {
-    estado.value = 'No pude enviarlo ahora. Escríbeme directamente al correo de esta sección.'
-  } finally {
-    enviando.value = false
+    status.value = 'failed'
   }
+}
+
+async function restart() {
+  status.value = 'idle'
+  await nextTick()
+  form.value?.querySelector('input')?.focus()
 }
 </script>
 
 <template>
-  <form class="contact-form" @submit.prevent="enviar">
-    <div class="form-head">
-      <h3>Envíame un mensaje</h3>
-      <p>Respuesta directa a tu correo.</p>
+  <div v-if="status === 'sent'" class="confirmation">
+    <Check aria-hidden="true" :size="42" />
+    <h3 ref="confirmation" tabindex="-1">Mensaje enviado</h3>
+    <p>Gracias por escribirme. Te responderé por correo.</p>
+    <button type="button" class="text-link" @click="restart">Enviar otro mensaje</button>
+  </div>
+  <form v-else ref="form" novalidate :aria-busy="status === 'sending'" @submit.prevent="enviar">
+    <div v-for="field in fields" :key="field.name" class="field">
+      <label :for="field.name">{{ field.label }}</label>
+      <component
+        :is="field.name === 'mensaje' ? 'textarea' : 'input'"
+        :id="field.name" :name="field.name"
+        :value="values[field.name]"
+        :type="field.name === 'mensaje' ? undefined : field.name === 'correo' ? 'email' : 'text'"
+        :autocomplete="field.name === 'mensaje' ? undefined : field.name === 'correo' ? 'email' : 'name'"
+        :placeholder="field.placeholder" :maxlength="field.limit"
+        :aria-invalid="!!errors[field.name]" :aria-describedby="errors[field.name] ? field.name + '-error' : undefined"
+        required :readonly="status === 'sending'"
+        @input="edit(field.name, $event)"
+      />
+      <small v-if="errors[field.name]" :id="field.name + '-error'">{{ errors[field.name] }}</small>
     </div>
-    <label><span>Nombre</span><input v-model="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" maxlength="100" required></label>
-    <label><span>Correo</span><input v-model="correo" name="correo" type="email" autocomplete="email" placeholder="nombre@correo.com" required></label>
-    <label><span>Mensaje</span><textarea v-model="mensaje" name="mensaje" placeholder="Cuéntame sobre tu proyecto" maxlength="3000" required /></label>
-    <button class="btn btn--solid" type="submit" :disabled="enviando" :aria-busy="enviando ? 'true' : undefined">{{ enviando ? 'Enviando…' : 'Enviar mensaje' }}</button>
-    <p class="form-status" :class="{ success: exito, error: estado && !exito }" role="status">{{ estado }}</p>
+    <button class="primary" type="submit" :disabled="status === 'sending'">
+      {{ status === 'sending' ? 'Enviando…' : status === 'failed' ? 'Reintentar' : 'Enviar mensaje' }}
+      <LoaderCircle v-if="status === 'sending'" class="loader" :size="18" aria-hidden="true"/>
+      <ArrowUpRight v-else :size="18" aria-hidden="true" />
+    </button>
+    <p v-if="status === 'failed'" class="failure" role="alert">
+      No se pudo confirmar el envío. Intenta de nuevo o <a href="mailto:zethalvarezh@hotmail.com">escríbeme por correo</a>.
+    </p>
   </form>
 </template>
 
 <style scoped>
-.contact-form { display: grid; gap: var(--space-lg); }
-.form-head { display: grid; gap: var(--space-2xs); }
-.form-head h3 { font-size: var(--text-2xl); font-weight: 600; letter-spacing: var(--tracking-display); }
-.form-head p { color: var(--color-muted); font-size: var(--text-sm); }
-.contact-form label { display: grid; gap: var(--space-xs); }
-.contact-form label > span { color: var(--color-ink-2); font: 500 var(--text-sm)/1.2 var(--font-body); }
-.contact-form input, .contact-form textarea { width: 100%; min-height: 48px; padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-input); background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.4 var(--font-body); outline: 2px solid transparent; outline-offset: -2px; transition: background-color var(--dur-short) var(--ease-out); }
-.contact-form textarea { min-height: 136px; resize: vertical; }
-.contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--color-muted); }
-.contact-form input:hover, .contact-form textarea:hover { background: var(--color-paper-2); }
-.contact-form input:focus-visible, .contact-form textarea:focus-visible { outline-color: var(--color-focus); }
-.contact-form input:user-invalid, .contact-form textarea:user-invalid { border-color: var(--color-error); }
-.contact-form .btn { justify-self: start; }
-.form-status { min-height: 1lh; color: var(--color-muted); font-size: var(--text-sm); }
-.form-status.success { color: var(--color-success); }
-.form-status.error { color: var(--color-error); }
-@media (max-width: 40rem) { .contact-form .btn { justify-self: stretch; } }
-@media (prefers-reduced-motion: reduce) { .contact-form input, .contact-form textarea { transition: none; } }
+form, .confirmation { display: grid; gap: 24px; align-content: center; }
+.field { display: grid; gap: 7px; min-width: 0; }
+label { font-weight: 600; font-size: 15px; }
+input, textarea { width: 100%; min-width: 0; scroll-margin-top: 40px; border: 0; border-bottom: 1px solid #bbb; border-radius: 0; background: transparent; padding: 8px 0 12px; font: inherit; color: inherit; }
+textarea { min-height: 108px; resize: vertical; }
+input:focus, textarea:focus { outline: none; border-color: currentColor; box-shadow: 0 1px; }
+[aria-invalid="true"] { border-color: #aa2727; }
+.failure, small { color: #aa2727; font-size: 14px; }
+.failure a { text-decoration: underline; }
+button { justify-self: start; }
+button:disabled { opacity: .7; cursor: wait; }
+.loader { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.confirmation { gap: 14px; min-height: 370px; }
+.confirmation svg { color: #12754e; }
+.confirmation h3 { font-size: 32px; letter-spacing: -.04em; outline: none; }
+.confirmation button { margin-top: 16px; }
 </style>
