@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ArrowDown, ArrowUp, ArrowUpRight, Download, MapPin } from '@lucide/vue'
+import { ArrowDown, ArrowUp, ArrowUpRight, BrainCircuit, CodeXml, Database, Download, MapPin } from '@lucide/vue'
 import ContactEmail from './components/ContactEmail.vue'
 import CityMap from './components/CityMap.vue'
 import ProjectCard from './components/ProjectCard.vue'
@@ -25,6 +25,11 @@ const projects = [
   { name: 'Digimon Alpha', category: 'Hardware', description: 'Conexión de mascotas virtuales por USB', image: vpet, url: '/vpet/' },
 ]
 const filtered = computed(() => projects.filter(p => selected.value === 'Todos' || p.category === selected.value))
+const toolGroups = [
+  { name: 'Datos', icon: Database, tools: ['Python', 'SQL', 'BigQuery', 'Airflow', 'Dataiku'] },
+  { name: 'Web', icon: CodeXml, tools: ['Vue', 'TypeScript', 'FastAPI', 'MongoDB'] },
+  { name: 'IA', icon: BrainCircuit, tools: ['RAG', 'Búsqueda vectorial', 'Modelos de lenguaje'] },
+]
 </script>
 
 <template>
@@ -75,9 +80,9 @@ const filtered = computed(() => projects.filter(p => selected.value === 'Todos' 
         </div>
       </div>
     </section>
-    <section id="habilidades" class="container section split">
-      <h2>Experiencia<span>.</span></h2>
-      <div class="timeline">
+    <div id="habilidades" class="container section profile">
+      <section class="timeline">
+        <h2>Experiencia<span>.</span></h2>
         <article>
           <p>2021 — 2026</p>
           <h3>Walmart México</h3>
@@ -90,14 +95,17 @@ const filtered = computed(() => projects.filter(p => selected.value === 'Todos' 
           <strong>Desarrollador frontend</strong>
           <p>Desarrollé interfaces y componentes reutilizables con Angular y TypeScript e integré servicios REST.</p>
         </article>
-        <div class="skills">
-          <h3>Herramientas</h3>
-          <p><strong>Datos</strong> Python, SQL, BigQuery, Airflow y Dataiku</p>
-          <p><strong>Web</strong> Vue, TypeScript, FastAPI y MongoDB</p>
-          <p><strong>IA</strong> RAG, búsqueda vectorial y modelos de lenguaje</p>
+      </section>
+      <section id="herramientas" class="skills">
+        <h2>Herramientas<span>.</span></h2>
+        <div v-for="group in toolGroups" :key="group.name" :data-category="group.name">
+          <h3><component :is="group.icon" :size="19" aria-hidden="true" />{{ group.name }}</h3>
+          <ul>
+            <li v-for="tool in group.tools" :key="tool">{{ tool }}</li>
+          </ul>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
     <section id="contacto" class="contact">
       <div class="container section split">
         <div>
