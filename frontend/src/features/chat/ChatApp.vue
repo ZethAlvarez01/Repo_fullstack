@@ -9,6 +9,24 @@ const props = withDefaults(defineProps<{ floating?: boolean; visible?: boolean }
 const emit = defineEmits<{ close: [] }>()
 
 type Pair = { user: string; reply: string; pending?: boolean; error?: boolean }
+type ReplyPart = { text: string; href?: string; external?: boolean }
+
+// Convierte las URLs y correos de una respuesta en enlaces, sin usar v-html.
+// El signo final de puntuación (".", ",", ")"…) no se incluye en la liga.
+const LINK = /https?:\/\/[^\s<>"'()]*[^\s<>"'().,;:!?¿¡]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g
+function linkify(text: string): ReplyPart[] {
+  const parts: ReplyPart[] = []
+  let last = 0
+  for (const match of text.matchAll(LINK)) {
+    const url = match[0]
+    if (match.index > last) parts.push({ text: text.slice(last, match.index) })
+    const isEmail = !url.startsWith('http')
+    parts.push({ text: url, href: isEmail ? `mailto:${url}` : url, external: !isEmail })
+    last = match.index + url.length
+  }
+  if (last < text.length) parts.push({ text: text.slice(last) })
+  return parts
+}
 type Thread = { id: number; title: string; messages: Pair[] }
 const examples = [
   { label: 'Explícame qué es ETL', icon: Database },
@@ -197,7 +215,7 @@ function onEnter(event: KeyboardEvent) {
               <p v-if="pair.pending && !pair.reply" class="thinking">
                 {{ slow ? 'Despertando a Nexo… la primera respuesta puede tardar unos segundos.' : 'Pensando…' }}
               </p>
-              <p v-else :class="{ error: pair.error }">{{ pair.reply }}</p>
+              <p v-else :class="{ error: pair.error }"><template v-for="(part, j) in linkify(pair.reply)" :key="j"><a v-if="part.href" class="reply-link" :href="part.href" :target="part.external ? '_blank' : undefined" :rel="part.external ? 'noopener noreferrer' : undefined">{{ part.text }}</a><template v-else>{{ part.text }}</template></template></p>
             </div>
           </div>
         </div>
