@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ArrowDown, ArrowUp, ArrowUpRight, BrainCircuit, CodeXml, Database, Download, MapPin } from '@lucide/vue'
+import { ArrowDown, ArrowUp, ArrowUpRight, BrainCircuit, CodeXml, Database, Download, FileText, MapPin } from '@lucide/vue'
 import ContactEmail from './components/ContactEmail.vue'
 import CityMap from './components/CityMap.vue'
 import ProjectCard from './components/ProjectCard.vue'
@@ -26,6 +26,11 @@ const projects = [
   { name: 'Digimon Alpha', category: 'Hardware', description: 'Conexión de mascotas virtuales por USB', image: vpet, url: '/vpet/' },
 ]
 const filtered = computed(() => projects.filter(p => selected.value === 'Todos' || p.category === selected.value))
+const documents = [
+  { name: 'Currículum', language: 'Español', lang: 'es', url: '/Zeth-Alvarez-CV-ES.pdf' },
+  { name: 'Currículum', language: 'Inglés', lang: 'en', url: '/Zeth-Alvarez-CV.pdf' },
+  { name: 'Carta de presentación', language: 'Inglés', lang: 'en', url: '/Zeth-Alvarez-Cover-Letter.pdf' },
+]
 const toolGroups = [
   { name: 'Datos', icon: Database, tools: ['Python', 'SQL', 'BigQuery', 'Airflow', 'Dataiku'] },
   { name: 'Web', icon: CodeXml, tools: ['Vue', 'TypeScript', 'FastAPI', 'MongoDB'] },
@@ -46,7 +51,7 @@ const toolGroups = [
           <a class="location" href="#mapa"><MapPin :size="18" aria-hidden="true" />Ciudad de México</a>
           <div class="actions">
             <a class="primary" href="#proyectos">Ver proyectos <ArrowDown :size="18" aria-hidden="true" /></a>
-            <a class="text-link" href="/Zeth-Alvarez-CV.pdf" download title="CV en inglés, PDF">Descargar CV <Download :size="17" aria-hidden="true" /></a>
+            <a class="text-link" href="#sobre-mi" aria-label="CV y carta de presentación">CV y carta <FileText :size="17" aria-hidden="true" /></a>
           </div>
         </div>
         <div class="portrait">
@@ -72,6 +77,20 @@ const toolGroups = [
       <div class="container section split">
         <div>
           <h2>Sobre mí<span>.</span></h2>
+          <ul class="documents" aria-label="CV y carta de presentación">
+            <li v-for="doc in documents" :key="doc.url">
+              <a class="document-open" :href="doc.url" :hreflang="doc.lang" type="application/pdf"
+                target="_blank" rel="noopener noreferrer" title="Abrir PDF en otra pestaña">
+                <span>{{ doc.name }} <ArrowUpRight :size="16" aria-hidden="true" /></span>
+                <small>{{ doc.language }} · PDF</small>
+              </a>
+              <a class="document-download" :href="doc.url" download
+                :aria-label="`Descargar ${doc.name.toLowerCase()} en ${doc.language.toLowerCase()} (PDF)`"
+                title="Descargar PDF">
+                <Download :size="19" aria-hidden="true" />
+              </a>
+            </li>
+          </ul>
           <a class="text-link" href="https://github.com/ZethAlvarez01" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight :size="18" /></a>
         </div>
         <div class="bio">
