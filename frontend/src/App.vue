@@ -20,15 +20,15 @@ const selected = ref('Todos')
 const projects = [
   {
     name: 'Nexo', category: 'IA', image: chat, url: '/chat/',
-    summary: 'Asistente de IA con un modelo local',
-    description: 'Nexo conecta una interfaz de chat con un modelo de lenguaje local mediante Cloudflare Workers.',
+    summary: 'Asistente de IA con Nemotron',
+    description: 'Nexo ejecuta Nemotron localmente con Ollama y conecta el modelo al chat mediante Cloudflare Workers.',
     goal: 'Conservar el contexto de la conversación y mostrar cada respuesta mientras se genera.',
-    tools: ['Ollama', 'Cloudflare Workers', 'Vue', 'TypeScript'],
+    tools: ['Nemotron', 'Ollama', 'Cloudflare Workers', 'Vue', 'TypeScript'],
   },
   {
     name: 'F1 Race Tracker', category: 'Datos', image: f1, url: '/f1/',
-    summary: 'Telemetría y análisis del ritmo de carrera',
-    description: 'La aplicación sincroniza posiciones GPS, tiempos por vuelta y paradas en boxes para reconstruir una carrera de Fórmula 1.',
+    summary: 'Limpieza y tratamiento de datos de Fórmula 1',
+    description: 'La aplicación sincroniza la telemetría GPS y excluye del cálculo del ritmo las vueltas sin tiempo válido o con paradas en boxes.',
     goal: 'Comparar el ritmo de cuatro pilotos e identificar cambios de posición en pista.',
     tools: ['Python', 'PostgreSQL', 'FastAPI', 'OpenF1', 'Canvas'],
   },

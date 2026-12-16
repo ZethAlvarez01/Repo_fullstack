@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import { ArrowLeft, ArrowUp, CodeXml, Database, MessageCircle, PanelLeft, Sparkles, SquarePen, X } from '@lucide/vue'
+import { ArrowLeft, ArrowUp, CodeXml, Database, FileText, Mail, MessageCircle, PanelLeft, Sparkles, SquarePen, X } from '@lucide/vue'
 
 // Nexo responde desde un Worker de Cloudflare que habla con Ollama en la compu de Zeth.
 const API = '/api/nexo'
@@ -28,7 +28,11 @@ function linkify(text: string): ReplyPart[] {
   return parts
 }
 type Thread = { id: number; title: string; messages: Pair[] }
-const examples = [
+const examples = props.floating ? [
+  { label: '¿Cómo contacto a Zeth?', icon: Mail },
+  { label: '¿Me compartes el CV de Zeth?', icon: FileText },
+  { label: 'Ayúdame a plantear un proyecto', icon: Sparkles },
+] : [
   { label: 'Explícame qué es ETL', icon: Database },
   { label: 'Dame una idea para una web', icon: Sparkles },
   { label: '¿Cómo funciona Vue?', icon: CodeXml },
@@ -239,7 +243,11 @@ function onEnter(event: KeyboardEvent) {
           </button>
         </div>
       </div>
-      <p class="chat-note">Nexo es un modelo de IA que corre en la computadora de Zeth y puede equivocarse. Los chats se borran al recargar.</p>
+      <p v-if="floating" class="chat-note">
+        <a href="#contacto" @click="emit('close')">Escríbele directamente a Zeth</a><br>
+        Nexo es una IA y puede equivocarse. El chat se borra al recargar.
+      </p>
+      <p v-else class="chat-note">Nexo es un modelo de IA que corre en la computadora de Zeth y puede equivocarse. Los chats se borran al recargar.</p>
     </div>
   </div>
 </template>
