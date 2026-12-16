@@ -7,6 +7,8 @@ export default defineConfig({
   plugins: [vue()],
   server: {
     proxy: {
+      // Nexo usa el Worker publicado; va antes que '/api' para que no lo atrape el backend local.
+      '/api/nexo': { target: 'https://zethalvarezh.com', changeOrigin: true },
       '/api': 'http://127.0.0.1:8000',
     },
   },

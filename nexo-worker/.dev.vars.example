@@ -1,0 +1,4 @@
+# Copia este archivo como .dev.vars para probar el Worker en local (npm run dev).
+# .dev.vars está en .gitignore: nunca lo subas a Git.
+CF_ACCESS_CLIENT_ID=pega-aqui-el-client-id
+CF_ACCESS_CLIENT_SECRET=pega-aqui-el-client-secret
