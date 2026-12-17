@@ -20,9 +20,9 @@ const categories = ['Todos', 'IA', 'Datos', 'Hardware', 'Web']
 const selected = ref('Todos')
 const projects = [
   {
-    name: 'Nexo', category: 'IA', image: chat, url: '/chat/',
+    name: 'Zeth IA', category: 'IA', image: chat, url: '/chat/',
     summary: 'Asistente de IA con Nemotron',
-    description: 'Nexo ejecuta Nemotron localmente con Ollama y conecta el modelo al chat mediante Cloudflare Workers.',
+    description: 'Zeth IA ejecuta Nemotron localmente con Ollama y conecta el modelo al chat mediante Cloudflare Workers.',
     goal: 'Conservar el contexto de la conversación y mostrar cada respuesta mientras se genera.',
     tools: ['Nemotron', 'Ollama', 'Cloudflare Workers', 'Vue', 'TypeScript'],
   },

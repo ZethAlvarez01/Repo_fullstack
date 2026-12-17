@@ -55,11 +55,11 @@ Antes de publicar, confirma que `backend/.env`, `backend/.venv/` y `frontend/nod
 
 ## Asistente DataOps (RAG)
 
-La página `/rag/` del portafolio ([`frontend/rag/`](frontend/rag/index.html), [`frontend/src/features/rag/`](frontend/src/features/rag/RagApp.vue)) usa el RAG de DataOps, que vive en su propio proyecto (`Desktop\RAG proyect`) y corre en la misma computadora que Nexo:
+La página `/rag/` del portafolio ([`frontend/rag/`](frontend/rag/index.html), [`frontend/src/features/rag/`](frontend/src/features/rag/RagApp.vue)) usa el RAG de DataOps, que vive en su propio proyecto (`Desktop\RAG proyect`) y corre en la misma computadora que Zeth IA:
 
 ```text
 navegador ──► zethalvarezh.com/api/rag            (nexo-worker, src/rag.js)
-          ──► nexo-api.zethalvarezh.com/rag/*     (mismo túnel y misma llave de Cloudflare Access que Nexo)
+          ──► nexo-api.zethalvarezh.com/rag/*     (mismo túnel y misma llave de Cloudflare Access que Zeth IA)
           ──► FastAPI en 127.0.0.1:8100           (tarea programada "DataOps RAG - API")
           ──► PostgreSQL + pgvector (Docker) y Ollama (nemotron-3.5-bolt:e4b + embeddinggemma)
 ```
@@ -67,4 +67,4 @@ navegador ──► zethalvarezh.com/api/rag            (nexo-worker, src/rag.js
 - **Túnel:** `%USERPROFILE%\.cloudflared\config.yml` tiene una regla `path: ^/rag(/|$)` hacia `http://localhost:8100` antes de la regla de Ollama. Después de cambiarla hay que reiniciar la tarea "Nexo - tunel Cloudflare" (y revisar que no quede un `cloudflared.exe` viejo corriendo).
 - **API:** la arranca `scripts\start-api.ps1` del proyecto del RAG al iniciar sesión; logs en `logs\api.log` de ese proyecto. `GET /rag/ready` revisa la base de datos y los modelos.
 - **Estado:** `GET /api/rag/status` responde `{ "online": true | false }`. Sin la compu no hay respaldo en la nube (las respuestas dependen de su base de datos): el chat muestra "Dormido".
-- **Modelo:** usa el mismo Nemotron que Nexo porque la GPU (8 GB) solo tiene espacio para un modelo cargado.
+- **Modelo:** usa el mismo Nemotron que Zeth IA porque la GPU (8 GB) solo tiene espacio para un modelo cargado.

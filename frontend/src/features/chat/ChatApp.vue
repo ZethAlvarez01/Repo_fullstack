@@ -2,7 +2,7 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { ArrowLeft, ArrowUp, CodeXml, Database, FileText, Mail, MessageCircle, PanelLeft, Sparkles, SquarePen, X } from '@lucide/vue'
 
-// Nexo responde desde un Worker de Cloudflare que habla con Ollama en la compu de Zeth,
+// Zeth IA responde desde un Worker de Cloudflare que habla con Ollama en la compu de Zeth,
 // o con un modelo de Cloudflare Workers AI cuando la compu está apagada.
 const API = '/api/nexo'
 const SLOW_HINT_MS = 4000
@@ -56,8 +56,8 @@ const statusLabel = computed(() =>
     : !online.value ? 'Dormido'
     : source.value === 'cloud' ? 'En la nube' : 'En línea')
 const statusTitle = computed(() =>
-  source.value === 'cloud' ? 'La computadora de Zeth está apagada; Nexo responde desde la nube de Cloudflare.'
-    : online.value ? 'Nexo corre en la computadora de Zeth.' : undefined)
+  source.value === 'cloud' ? 'La computadora de Zeth está apagada; Zeth IA responde desde la nube de Cloudflare.'
+    : online.value ? 'Zeth IA corre en la computadora de Zeth.' : undefined)
 
 function readSource(value: unknown) {
   if (value === 'local' || value === 'cloud') source.value = value
@@ -154,7 +154,7 @@ async function send(text: string) {
     if (!res.ok || !res.body) {
       const data = await res.json().catch(() => ({}))
       if (data.sleeping) online.value = false
-      pair.reply = data.error ?? 'Nexo no pudo responder. Inténtalo de nuevo.'
+      pair.reply = data.error ?? 'Zeth IA no pudo responder. Inténtalo de nuevo.'
       pair.error = true
       return
     }
@@ -169,13 +169,13 @@ async function send(text: string) {
       if (current.value === thread) followReply()
     }
     if (!pair.reply.trim()) {
-      pair.reply = 'Nexo no respondió nada. Inténtalo de nuevo.'
+      pair.reply = 'Zeth IA no respondió nada. Inténtalo de nuevo.'
       pair.error = true
     }
   } catch {
     pair.reply = pair.reply
-      ? `${pair.reply}\n\n[Se cortó la conexión con Nexo.]`
-      : 'Se perdió la conexión con Nexo. Inténtalo de nuevo.'
+      ? `${pair.reply}\n\n[Se cortó la conexión con Zeth IA.]`
+      : 'Se perdió la conexión con Zeth IA. Inténtalo de nuevo.'
     pair.error = true
   } finally {
     clearTimeout(slowTimer)
@@ -204,7 +204,7 @@ function onEnter(event: KeyboardEvent) {
     <button v-if="sidebar" class="shade" aria-label="Cerrar historial" @click="sidebar = false"></button>
     <aside v-if="sidebar" id="history">
       <div class="aside-heading">
-        <strong><img src="/nexo.svg" alt="" width="29" height="29"> Nexo</strong>
+        <strong><img src="/nexo.svg" alt="" width="29" height="29"> Zeth IA</strong>
         <button aria-label="Ocultar historial" @click="sidebar = false"><X :size="19" /></button>
       </div>
       <button class="new-chat" @click="select()"><SquarePen :size="18" /> Nuevo chat</button>
@@ -220,19 +220,19 @@ function onEnter(event: KeyboardEvent) {
     <div class="chat-main" :role="floating ? undefined : 'main'">
       <header>
         <button v-if="!floating" aria-label="Mostrar u ocultar historial" :aria-expanded="sidebar" @click="sidebar = !sidebar"><PanelLeft :size="20"/></button>
-        Nexo <span class="status" :data-online="online" :data-source="online ? source : undefined" :title="statusTitle" role="status">{{ statusLabel }}</span>
+        Zeth IA <span class="status" :data-online="online" :data-source="online ? source : undefined" :title="statusTitle" role="status">{{ statusLabel }}</span>
         <button v-if="!floating || (current && !busy)" class="start" aria-label="Nuevo chat" title="Nuevo chat" @click="select()"><SquarePen :size="20" /></button>
-        <button v-if="floating" class="close" aria-label="Cerrar Nexo" title="Cerrar Nexo" @click="emit('close')"><X :size="21" /></button>
+        <button v-if="floating" class="close" aria-label="Cerrar Zeth IA" title="Cerrar Zeth IA" @click="emit('close')"><X :size="21" /></button>
       </header>
       <div v-if="current" ref="log" class="log" role="log" aria-label="Mensajes" :aria-busy="busy">
         <div class="conversation">
           <div v-for="(pair, i) in current.messages" :key="i">
             <p class="question">{{ pair.user }}</p>
             <div class="answer">
-              <span v-if="floating" class="nexo-mark" role="img" aria-label="Nexo"></span>
-              <img v-else src="/nexo.svg" alt="Nexo" width="28" height="28">
+              <span v-if="floating" class="nexo-mark" role="img" aria-label="Zeth IA"></span>
+              <img v-else src="/nexo.svg" alt="Zeth IA" width="28" height="28">
               <p v-if="pair.pending && !pair.reply" class="thinking">
-                {{ slow ? 'Despertando a Nexo… la primera respuesta puede tardar unos segundos.' : 'Pensando…' }}
+                {{ slow ? 'Despertando a Zeth IA… la primera respuesta puede tardar unos segundos.' : 'Pensando…' }}
               </p>
               <p v-else :class="{ error: pair.error }"><template v-for="(part, j) in linkify(pair.reply)" :key="j"><a v-if="part.href" class="reply-link" :href="part.href" :target="part.external ? '_blank' : undefined" :rel="part.external ? 'noopener noreferrer' : undefined">{{ part.text }}</a><template v-else>{{ part.text }}</template></template></p>
             </div>
@@ -245,11 +245,11 @@ function onEnter(event: KeyboardEvent) {
           <img v-else src="/nexo.svg" alt="" width="64" height="64">
           <component :is="floating ? 'h2' : 'h1'" class="welcome-title">¿En qué te puedo ayudar?</component>
           <p v-if="online === false" class="asleep">
-            Nexo está dormido 😴 La computadora donde vive está apagada, así que quizá no responda.
+            Zeth IA está dormida 😴 La computadora donde vive está apagada, así que quizá no responda.
           </p>
         </template>
         <form @submit.prevent="send(draft)">
-          <textarea ref="input" v-model="draft" rows="1" maxlength="4000" aria-label="Mensaje para Nexo" placeholder="Escribe un mensaje…" @keydown.enter="onEnter"></textarea>
+          <textarea ref="input" v-model="draft" rows="1" maxlength="4000" aria-label="Mensaje para Zeth IA" placeholder="Escribe un mensaje…" @keydown.enter="onEnter"></textarea>
           <button type="submit" aria-label="Enviar mensaje" :disabled="!draft.trim() || busy"><ArrowUp :size="22" /></button>
         </form>
         <div v-if="!current" class="examples">
@@ -260,10 +260,10 @@ function onEnter(event: KeyboardEvent) {
       </div>
       <p v-if="floating" class="chat-note">
         <a href="#contacto" @click="emit('close')">Escríbele directamente a Zeth</a><br>
-        Nexo es una IA y puede equivocarse. El chat se borra al recargar.
+        Zeth IA puede equivocarse. El chat se borra al recargar.
       </p>
-      <p v-else-if="source === 'cloud'" class="chat-note">Nexo es un modelo de IA y puede equivocarse. La computadora de Zeth está apagada, así que ahora responde desde la nube. Los chats se borran al recargar.</p>
-      <p v-else class="chat-note">Nexo es un modelo de IA que corre en la computadora de Zeth y puede equivocarse. Los chats se borran al recargar.</p>
+      <p v-else-if="source === 'cloud'" class="chat-note">Zeth IA es un modelo de IA y puede equivocarse. La computadora de Zeth está apagada, así que ahora responde desde la nube. Los chats se borran al recargar.</p>
+      <p v-else class="chat-note">Zeth IA es un modelo de IA que corre en la computadora de Zeth y puede equivocarse. Los chats se borran al recargar.</p>
     </div>
   </div>
 </template>

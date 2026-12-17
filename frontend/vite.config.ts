@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [vue()],
   server: {
     proxy: {
-      // Nexo usa el Worker publicado; va antes que '/api' para que no lo atrape el backend local.
+      // Zeth IA usa el Worker publicado; va antes que '/api' para que no lo atrape el backend local.
       '/api/nexo': { target: 'https://zethalvarezh.com', changeOrigin: true },
       // El RAG de DataOps también pasa por ese Worker (y de ahí al túnel hacia esta compu).
       '/api/rag': { target: 'https://zethalvarezh.com', changeOrigin: true },

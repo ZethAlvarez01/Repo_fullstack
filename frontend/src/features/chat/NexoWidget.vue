@@ -17,13 +17,13 @@ function toggle(event: ToggleEvent) {
 <template>
   <div class="contact-shortcuts">
     <button class="nexo-launcher" type="button" popovertarget="nexo-panel"
-      aria-label="Abrir chat con Nexo" aria-haspopup="dialog" :aria-expanded="visible">
+      aria-label="Abrir chat con Zeth IA" aria-haspopup="dialog" :aria-expanded="visible">
       <img src="/nexo.svg" alt="" width="34" height="34">
-      <span aria-hidden="true">Habla con Nexo</span>
+      <span aria-hidden="true">Habla con Zeth IA</span>
     </button>
     <Whatsapp class="whatsapp-launcher" aria-label="Contactar a Zeth por WhatsApp" />
   </div>
-  <div id="nexo-panel" ref="panel" popover="auto" role="dialog" aria-label="Chat con Nexo" @beforetoggle="toggle">
+  <div id="nexo-panel" ref="panel" popover="auto" role="dialog" aria-label="Chat con Zeth IA" @beforetoggle="toggle">
     <ChatApp v-if="started" floating :visible="visible" @close="panel?.hidePopover()" />
   </div>
 </template>

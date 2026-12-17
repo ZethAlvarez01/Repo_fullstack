@@ -1,4 +1,4 @@
-// Utilidades HTTP que comparten Nexo y el RAG de DataOps.
+// Utilidades HTTP que comparten Zeth IA y el RAG de DataOps.
 
 // Llave de Cloudflare Access para pasar por el túnel hacia la compu de Zeth.
 export function accessHeaders(env) {

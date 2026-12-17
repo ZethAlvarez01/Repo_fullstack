@@ -3,7 +3,7 @@ import { computed, nextTick, onMounted, ref } from 'vue'
 import { ArrowLeft } from '@lucide/vue'
 
 // El RAG corre en la compu de Zeth (FastAPI + PostgreSQL/pgvector + Ollama). Un Worker de
-// Cloudflare lo publica en /api/rag a través del mismo túnel que usa Nexo.
+// Cloudflare lo publica en /api/rag a través del mismo túnel que usa Zeth IA.
 const API = '/api/rag'
 const MAX_QUESTION = 1000
 const HISTORY_SENT = 6 // la API no guarda estado: se le mandan los últimos mensajes

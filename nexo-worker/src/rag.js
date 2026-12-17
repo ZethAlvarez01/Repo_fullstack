@@ -1,7 +1,7 @@
 // RAG de DataOps: puente entre la página /rag/ del portafolio y la API del RAG en la compu de Zeth.
 //
 //   navegador ──► zethalvarezh.com/api/rag (este Worker)
-//             ──► nexo-api.zethalvarezh.com/rag/* (mismo túnel y misma llave de Access que Nexo)
+//             ──► nexo-api.zethalvarezh.com/rag/* (mismo túnel y misma llave de Access que Zeth IA)
 //             ──► FastAPI en 127.0.0.1:8100 ──► PostgreSQL + pgvector (Docker) y Ollama
 //
 // Rutas:
@@ -9,7 +9,7 @@
 //                          → { answer, sources }
 //   GET  /api/rag/status   → { online: true | false }
 //
-// A diferencia de Nexo, no hay respaldo en la nube: las respuestas salen de la base de datos de la
+// A diferencia de Zeth IA, no hay respaldo en la nube: las respuestas salen de la base de datos de la
 // compu (documentos indexados, pedidos y ventas). Si está apagada, el chat muestra "dormido".
 
 import { accessHeaders, guardPost, json } from './http.js';
