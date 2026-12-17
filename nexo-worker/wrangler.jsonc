@@ -4,13 +4,16 @@
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
 
-  // El Worker responde en zethalvarezh.com/api/nexo, en el mismo dominio que el chat.
+  // El Worker responde en zethalvarezh.com/api/nexo y /api/rag, en el mismo dominio que los chats.
   "routes": [
-    { "pattern": "zethalvarezh.com/api/nexo*", "zone_name": "zethalvarezh.com" }
+    { "pattern": "zethalvarezh.com/api/nexo*", "zone_name": "zethalvarezh.com" },
+    { "pattern": "zethalvarezh.com/api/rag*", "zone_name": "zethalvarezh.com" }
   ],
 
   "vars": {
     "OLLAMA_URL": "https://nexo-api.zethalvarezh.com",
+    // API del RAG de DataOps: mismo túnel, la regla "path: ^/rag" de cloudflared la manda al puerto 8100.
+    "RAG_URL": "https://nexo-api.zethalvarezh.com/rag",
     "MODEL": "nemotron-3.5-bolt:e4b",
     "ALLOWED_ORIGINS": "https://zethalvarezh.com,https://www.zethalvarezh.com,http://localhost:5173",
 
@@ -23,7 +26,7 @@
   // Acceso a los modelos de Cloudflare Workers AI (env.AI).
   "ai": { "binding": "AI" },
 
-  // Máximo 10 mensajes por minuto por IP.
+  // Máximo 10 mensajes por minuto por IP (por separado para Nexo y para el RAG).
   "ratelimits": [
     { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
   ],

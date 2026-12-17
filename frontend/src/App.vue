@@ -8,7 +8,8 @@ import SiteHeader from './components/SiteHeader.vue'
 import SocialLinks from './components/SocialLinks.vue'
 import NexoWidget from './features/chat/NexoWidget.vue'
 import portrait from './assets/portfolio/zeth.webp'
-import lumina from './assets/portfolio/lumina.webp'
+// import lumina from './assets/portfolio/lumina.webp'  // Lúmina está oculta (ver la lista de proyectos)
+import rag from './assets/portfolio/rag.webp'
 import pulse from './assets/portfolio/pulse.webp'
 import lume from './assets/portfolio/lume.webp'
 import f1 from './assets/portfolio/f1.webp'
@@ -24,6 +25,13 @@ const projects = [
     description: 'Nexo ejecuta Nemotron localmente con Ollama y conecta el modelo al chat mediante Cloudflare Workers.',
     goal: 'Conservar el contexto de la conversación y mostrar cada respuesta mientras se genera.',
     tools: ['Nemotron', 'Ollama', 'Cloudflare Workers', 'Vue', 'TypeScript'],
+  },
+  {
+    name: 'Asistente DataOps', category: 'IA', image: rag, url: '/rag/',
+    summary: 'RAG sobre documentación, pedidos y ventas',
+    description: 'Responde con la documentación de un equipo de DataOps y cita sus fuentes. Consulta pedidos por número y elige herramientas SQL de solo lectura para las ventas.',
+    goal: 'Responder solo con información respaldada y decir cuando la documentación no lo cubre.',
+    tools: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Ollama', 'Cloudflare Workers'],
   },
   {
     name: 'F1 Race Tracker', category: 'Datos', image: f1, url: '/f1/',
@@ -53,13 +61,15 @@ const projects = [
     goal: 'Ayudar a los participantes a elegir un evento y a las marcas a planear el suyo.',
     tools: ['Vue', 'TypeScript', 'CSS'],
   },
-  {
-    name: 'Lúmina', category: 'Web', image: lumina, url: '/lumina.html',
-    summary: 'Portafolio interactivo de un estudio creativo',
-    description: 'El estudio presenta su trabajo de identidad visual y diseño digital con animaciones que acompañan el desplazamiento.',
-    goal: 'Mostrar el estilo del estudio y facilitar el contacto con clientes potenciales.',
-    tools: ['Vue', 'JavaScript', 'CSS', 'Intersection Observer'],
-  },
+  // Lúmina, oculta para dejar lugar al Asistente DataOps. Para mostrarla de nuevo, descomenta
+  // este bloque y el import de su imagen. La página sigue publicada en /lumina.html.
+  // {
+  //   name: 'Lúmina', category: 'Web', image: lumina, url: '/lumina.html',
+  //   summary: 'Portafolio interactivo de un estudio creativo',
+  //   description: 'El estudio presenta su trabajo de identidad visual y diseño digital con animaciones que acompañan el desplazamiento.',
+  //   goal: 'Mostrar el estilo del estudio y facilitar el contacto con clientes potenciales.',
+  //   tools: ['Vue', 'JavaScript', 'CSS', 'Intersection Observer'],
+  // },
 ]
 const filtered = computed(() => projects.filter(p => selected.value === 'Todos' || p.category === selected.value))
 const documents = [

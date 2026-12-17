@@ -9,6 +9,11 @@
 //                          → respuesta en texto plano, en streaming
 //                            (el encabezado X-Nexo-Source dice "local" o "cloud")
 //   GET  /api/nexo/status  → { online: true | false, source: "local" | "cloud" | null }
+//
+// Este mismo Worker atiende también el RAG de DataOps (/api/rag): ver rag.js.
+
+import { accessHeaders, corsHeaders, guardPost, json } from './http.js';
+import { handleRagAsk, handleRagStatus } from './rag.js';
 
 // Todo lo que va aquí lo puede leer cualquier visitante si se lo pide a Nexo: no pongas nada privado.
 const SYSTEM_PROMPT = `Eres Nexo, un asistente de IA de uso general. Vives en el portafolio web de Zeth Álvarez y {{DONDE}}. Ayudas con cualquier tema: programación, datos, explicaciones, ideas, redacción, estudio o lo que te pregunten.
@@ -42,7 +47,7 @@ Usa estos datos solo cuando pregunten por Zeth, su trabajo, su CV o cómo contac
 • Más de 5 años de experiencia en pipelines ETL, automatización de procesos y software empresarial. Fue Data Wrangler y Tech Lead en Walmart México (2021–2026), donde migró procesos de Alteryx a Python y guió al equipo en Apache Airflow, Dataiku y herramientas de IA. Antes fue Frontend Developer en Polimentes (2020–2021) con Angular y TypeScript.
 • Habilidades: Python, SQL, JavaScript y TypeScript; Airflow, Dataiku, BigQuery, PostgreSQL, MongoDB; FastAPI y Vue.js; IA con LLMs, RAG, embeddings y Ollama; Cloudflare y Render.
 • Estudió Ingeniería en Sistemas Computacionales en la ESCOM del IPN.
-• Proyectos: F1 Race Engineer (pipeline de datos de Fórmula 1), un sistema RAG de preguntas sobre documentos y aplicaciones web full-stack. Tú mismo eres uno de sus proyectos.
+• Proyectos: F1 Race Engineer (pipeline de datos de Fórmula 1); el Asistente DataOps, un sistema RAG que responde con la documentación de un equipo de DataOps ficticio, cita sus fuentes y consulta pedidos y ventas en PostgreSQL (se puede probar en https://zethalvarezh.com/rag/); y aplicaciones web full-stack. Tú mismo eres uno de sus proyectos.
 Para cualquier otro dato profesional (disponibilidad, sueldo, tipo de trabajo que busca, etc.), di que no lo sabes y que lo mejor es preguntarle directamente.
 No hables de su vida personal (relaciones, salud, religión, ideas políticas, familia, etc.) ni la supongas; si preguntan, di amablemente que de eso no puedes hablar.
 
@@ -106,21 +111,21 @@ export default {
       return handleChat(request, env, cors);
     }
 
+    if (url.pathname === '/api/rag/status' && request.method === 'GET') {
+      return handleRagStatus(env, cors);
+    }
+
+    if (url.pathname === '/api/rag' && request.method === 'POST') {
+      return handleRagAsk(request, env, cors);
+    }
+
     return json({ error: 'No encontrado.' }, 404, cors);
   },
 };
 
 async function handleChat(request, env, cors) {
-  // Los navegadores siempre mandan Origin en un POST; sin él, no viene de tu página.
-  if (!cors || !request.headers.get('Origin')) {
-    return json({ error: 'Origen no permitido.' }, 403);
-  }
-
-  const ip = request.headers.get('CF-Connecting-IP') ?? 'desconocida';
-  const { success } = await env.RATE_LIMITER.limit({ key: ip });
-  if (!success) {
-    return json({ error: 'Vas muy rápido. Espera un minuto y vuelve a intentar.' }, 429, cors);
-  }
+  const denied = await guardPost(request, env, cors, 'nexo');
+  if (denied) return denied;
 
   let body;
   try {
@@ -334,36 +339,4 @@ async function isOllamaOnline(env) {
   } catch {
     return false;
   }
-}
-
-function accessHeaders(env) {
-  return {
-    'CF-Access-Client-Id': env.CF_ACCESS_CLIENT_ID ?? '',
-    'CF-Access-Client-Secret': env.CF_ACCESS_CLIENT_SECRET ?? '',
-  };
-}
-
-// Devuelve los encabezados CORS si el origen está permitido; null si no.
-// Las peticiones sin Origin (como GET desde la misma página) se permiten.
-function corsHeaders(request, env) {
-  const origin = request.headers.get('Origin');
-  if (!origin) return {};
-
-  const allowed = env.ALLOWED_ORIGINS.split(',').map((o) => o.trim());
-  if (!allowed.includes(origin)) return null;
-
-  return {
-    'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Access-Control-Max-Age': '86400',
-    Vary: 'Origin',
-  };
-}
-
-function json(data, status, cors) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { ...(cors ?? {}), 'Content-Type': 'application/json; charset=utf-8' },
-  });
 }
