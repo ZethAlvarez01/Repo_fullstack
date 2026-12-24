@@ -21,9 +21,9 @@ const categories = ['Todos', 'IA', 'Datos', 'Hardware', 'Web']
 const selected = ref('Todos')
 const projects = [
   {
-    name: 'NubeLocal', category: 'Web', image: nube, url: 'https://nube.zethalvarezh.com/',
+    name: 'Cloude Zeth', category: 'Web', image: nube, url: 'https://nube.zethalvarezh.com/',
     summary: 'Nube personal y editor de código',
-    description: 'Organiza archivos, previsualiza documentos y edita código desde el navegador. La demo usa archivos de ejemplo y funciona sin iniciar sesión.',
+    description: 'Organiza archivos, explora carpetas dentro de un ZIP y edita código desde el navegador. La demo usa archivos de ejemplo y funciona sin iniciar sesión.',
     goal: 'Acceder a mis archivos desde el celular o la computadora y evitar sobrescribir cambios de otra sesión.',
     tools: ['Vue', 'FastAPI', 'JWT', 'MongoDB Atlas', 'Cloudflare R2'],
   },
