@@ -19,6 +19,7 @@ from fastapi import File, UploadFile, HTTPException
 
 from fastapi.middleware.cors import CORSMiddleware
 from app.vpet.router import router as vpet_router
+from app.nube import Atlas, make_router
 
 app = FastAPI(title="Mi API", version="1.0.0")
 
@@ -32,6 +33,9 @@ app.add_middleware(
 )
 
 app.include_router(vpet_router)
+
+# Public SHA-256 fingerprint only. The private key is a Cloudflare Worker secret.
+app.include_router(make_router(Atlas(db), "8bb947016c99652e8faf8ffebfc14ece10f4d1575c8a9aa8824f51b3062df0ed"))
 
 
 
