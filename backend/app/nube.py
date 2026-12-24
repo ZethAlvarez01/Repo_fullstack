@@ -37,6 +37,9 @@ class Atlas:
         self.collection = db["nube_v2"]
 
     def read(self):
+        existing = self.collection.find_one({"_id": "personal"})
+        if existing is not None:
+            return existing
         return self.collection.find_one_and_update(
             {"_id": "personal"},
             {"$setOnInsert": blank()},
@@ -181,7 +184,7 @@ def make_router(store, pin):
                 options={"require": ["sub", "exp", "iat", "generation"]},
             )
         except jwt.InvalidTokenError:
-            raise HTTPException(401, "session")
+            raise HTTPException(401, "session") from None
         state = store.read()
         check(
             claims["sub"] == "owner" and claims["generation"] == state["generation"],
