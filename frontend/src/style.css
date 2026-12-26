@@ -143,6 +143,9 @@ footer > a { display: flex; gap: 8px; align-items: center; font-weight: 600; mar
   footer p { width: 100%; }
   footer .social { order: 0; width: auto; }
 }
+@media (max-width: 480px) {
+  .filters { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; column-gap: 8px; }
+}
 @media (max-width: 365px) {
   .primary { padding-inline: 12px; }
   .filters { column-gap: 11px; }

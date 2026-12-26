@@ -16,10 +16,18 @@ import f1 from './assets/portfolio/f1.webp'
 import chat from './assets/portfolio/chat.webp'
 import vpet from './assets/portfolio/vpet.webp'
 import nube from './assets/portfolio/nube.svg'
+import shadowRift from './assets/portfolio/shadow-rift.webp'
 
-const categories = ['Todos', 'IA', 'Datos', 'Hardware', 'Web']
+const categories = ['Todos', 'IA', 'Datos', 'Hardware', 'Web', 'Vibe Coding']
 const selected = ref('Todos')
 const projects = [
+  {
+    name: 'Shadow Rift', category: 'Vibe Coding', image: shadowRift, url: 'https://arena.zethalvarezh.com/',
+    summary: 'Shooter 3D multijugador en el navegador',
+    description: 'Elige un héroe y usa sus poderes en duelos o partidas de hasta seis jugadores. Puedes alternar entre primera y tercera persona.',
+    goal: 'Crear con ayuda de IA un juego que se pueda compartir con un enlace y jugar desde PC o móvil.',
+    tools: ['JavaScript', 'Three.js', 'WebSockets', 'Cloudflare Workers'],
+  },
   {
     name: 'Cloude Zeth', category: 'Web', image: nube, url: 'https://nube.zethalvarezh.com/',
     summary: 'Nube personal y editor de código',

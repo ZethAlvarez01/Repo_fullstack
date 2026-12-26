@@ -60,7 +60,7 @@ function focusLink(event: FocusEvent) {
 .project { position: relative; container-type: inline-size; }
 a { display: block; }
 .cover { position: relative; background: #f4f4f4; overflow: hidden; }
-img { display: block; width: 100%; height: auto; transition: transform .45s ease; }
+img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: right; transition: transform .45s ease; }
 h3 { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 4px; font-size: 22px; letter-spacing: -.04em; font-weight: 650; }
 .summary { color: #606060; font-size: 15px; }
 .details {
