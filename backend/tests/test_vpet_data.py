@@ -18,7 +18,7 @@ class VPetDataTests(unittest.TestCase):
 
     def test_bootstrap_uses_canonical_package(self):
         result = service.bootstrap()
-        self.assertEqual(result["counts"]["referenceRecords"], 1473)
+        self.assertEqual(result["counts"]["referenceRecords"], 1486)
         self.assertEqual(result["counts"]["catalogFamilies"], 16)
         self.assertEqual(result["probability"]["minimumProbability"], 0.05)
         self.assertEqual(result["protocols"]["profiles"]["mini"]["alpha"]["command"], "A1")

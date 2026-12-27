@@ -63,8 +63,10 @@ class ReferenceGalleryTests(unittest.TestCase):
         self.assertEqual(service.with_reference_images({"kind": "Digimon", "image": None})["images"], [])
 
     def test_bootstrap_image_counts_include_the_additional_illustrations(self):
-        self.assertEqual(service.bootstrap()["counts"]["referenceImages"], 1489)
-        self.assertEqual(service.bootstrap()["counts"]["referenceRecords"], 1473)
+        counts = service.bootstrap()["counts"]
+        self.assertEqual(counts["referenceImages"], 1502)
+        self.assertEqual(counts["availableImages"], 1502)
+        self.assertEqual(counts["referenceRecords"], 1486)
 
     def test_image_allowlist_still_rejects_unknown_files_and_traversal(self):
         for filename in ("../ceresmon_2.jpg", "missing_2.jpg", "ceresmon_2.svg"):

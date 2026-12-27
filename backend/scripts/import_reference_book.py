@@ -117,7 +117,7 @@ def main() -> None:
     records, manifest = load_source(args.data_dir)
     documents = build_documents(records, data_version=manifest["dataVersion"])
     counts = {name: len(items) for name, items in documents.items()}
-    if counts != {"digimon": 1325, "appmon": 148}:
+    if counts != {"digimon": 1338, "appmon": 148}:
         raise RuntimeError(f"Unexpected workbook split: {counts}")
 
     if args.dry_run:

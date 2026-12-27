@@ -16,9 +16,9 @@ Step 2 of the migration moves all editable battle data and Reference Book metada
 - Seventeen wire/protocol profiles and Alpha commands.
 - Verified win/loss packets for compatible three-pin families.
 - DMC and Pendulum 20th mask profiles.
-- Reference Book metadata for 1,473 Digimon/Appmon entries.
+- Reference Book metadata for 1,486 entries, including the 13 [official profiles](https://digimon.net/reference_en/) from Gemmon through Panoptemon.
 - Name aliases, repaired Reference Book entries and local Ver. Complete observations.
-- Manifest for 1,473 referenced images, including byte sizes and SHA-256 hashes.
+- Manifest for 1,486 primary images, including byte sizes and SHA-256 hashes. The API also serves 16 additional illustrations from `reference_galleries.json`.
 
 ## Images in Cloudflare R2
 
@@ -55,7 +55,7 @@ GET /api/vpet/images/{filename}
 The idempotent importer writes the normalized workbook into database `reference_book`:
 
 ```text
-Sheet1 (Digimon) -> digimon: 1,325 documents
+Sheet1 (Digimon) -> digimon: 1,338 documents
 Appmon           -> appmon:    148 documents
 ```
 

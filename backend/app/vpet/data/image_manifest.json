@@ -176,6 +176,12 @@
     },
     {
       "available": true,
+      "bytes": 44849,
+      "filename": "ambromon.jpg",
+      "sha256": "d9ebd131dff8d7b5eb937e74807724514198be2b363f1d5645464907c3c0baac"
+    },
+    {
+      "available": true,
       "bytes": 53807,
       "filename": "amphimon.jpg",
       "sha256": "cc30e9f069312e1f519a54d2831017ce1d8bdb8ec3e2e87d278634f10999e202"
@@ -2060,6 +2066,12 @@
     },
     {
       "available": true,
+      "bytes": 44498,
+      "filename": "cawcamon.jpg",
+      "sha256": "932b73509565f839cc7b09aa7536d4d2b3bb8478a7fad8fd08d71c6916f28a1f"
+    },
+    {
+      "available": true,
       "bytes": 50221,
       "filename": "cendrillmon.jpg",
       "sha256": "61ae110dba0a7ba4de9a35427d4f047b17a7310552647ae9b639e66f3398b398"
@@ -2315,6 +2327,12 @@
       "bytes": 619576,
       "filename": "coronamon.jpg",
       "sha256": "6271bc6108c22011d7483b3296ebfa9ac8b94375380c1d3809a0a846f41cff2e"
+    },
+    {
+      "available": true,
+      "bytes": 42738,
+      "filename": "corvusmon.jpg",
+      "sha256": "673a3391ea2b0aa67f732a9aa88d1134965d4debf11bbf6f1847fda8cd0e00e8"
     },
     {
       "available": true,
@@ -3533,6 +3551,12 @@
       "bytes": 38977,
       "filename": "gekomon.jpg",
       "sha256": "25431227674e82aecf14a5378eef8d1f42f1a4663bd7b4c13042f58548ef2947"
+    },
+    {
+      "available": true,
+      "bytes": 40031,
+      "filename": "gemmon.jpg",
+      "sha256": "244c4a057d375883c46aad34dd19d75e41c73a92c8b0b44c32c0d4c426a0e074"
     },
     {
       "available": true,
@@ -4958,6 +4982,12 @@
     },
     {
       "available": true,
+      "bytes": 71745,
+      "filename": "liskmon.jpg",
+      "sha256": "843484e0705dc39475caaac09e64d7dc39d1bc3b3d63799206cf1883752fb6ab"
+    },
+    {
+      "available": true,
       "bytes": 72151,
       "filename": "loaderleomon.jpg",
       "sha256": "31f679836131e58ac41adc1374b9cd838d745e98a5c14008b3fc06556f15bdf4"
@@ -6296,6 +6326,12 @@
     },
     {
       "available": true,
+      "bytes": 48249,
+      "filename": "panoptemon.jpg",
+      "sha256": "bba14619dfe6cfefcc62f1f4891b0db1154ed2dde93dbb9ad1f9123aa0eeefe8"
+    },
+    {
+      "available": true,
       "bytes": 26949,
       "filename": "paomon.jpg",
       "sha256": "f69a361ac4f2bec7c2dce13ffd1e3bbd99cb887dcd849008d748d0192b0a868e"
@@ -6938,6 +6974,12 @@
     },
     {
       "available": true,
+      "bytes": 89624,
+      "filename": "reptilimon.jpg",
+      "sha256": "46d6de828d212962961dd325f5b9849e9cd0d430a7654200b9335096e307f38d"
+    },
+    {
+      "available": true,
       "bytes": 30657,
       "filename": "rhamphomon.jpg",
       "sha256": "a2c9d42793222c460a767ed522213e1f2f4609c98691049a4c284d6a9291cef9"
@@ -7019,6 +7061,12 @@
       "bytes": 619346,
       "filename": "rosemon_x_antibody.jpg",
       "sha256": "945b337aac763c99b8dc7b0c4593a938921612fe6cce3a0d5928243611b33f1d"
+    },
+    {
+      "available": true,
+      "bytes": 72929,
+      "filename": "rubeusdramon.jpg",
+      "sha256": "d899d43d8f7ecd50fc8ef4e1f76c05b6fa6b1433479d45e66e858484961ff748"
     },
     {
       "available": true,
@@ -7229,6 +7277,12 @@
       "bytes": 48175,
       "filename": "sekiryumon.jpg",
       "sha256": "e398d53d07f0c81719dfc69905c7c52bfac149c2d423ac02f9c1590181a451c2"
+    },
+    {
+      "available": true,
+      "bytes": 72033,
+      "filename": "sekkamon.jpg",
+      "sha256": "f8c0a0ce57ba7ff48fd1b89d1153ef19f79ca39320130465c6798bfc90534aa2"
     },
     {
       "available": true,
@@ -7682,6 +7736,12 @@
     },
     {
       "available": true,
+      "bytes": 46056,
+      "filename": "snakemon.jpg",
+      "sha256": "9356faa7423eb58dd2aa81c3d06036f40c35e340756c13166c2216af96d86bb1"
+    },
+    {
+      "available": true,
       "bytes": 35345,
       "filename": "snatchmon.jpg",
       "sha256": "3b73d98e51e28697baef03852a89bb4ab66c77936c596cedc0015cad8819a82f"
@@ -7991,6 +8051,12 @@
       "bytes": 40572,
       "filename": "tengumon.jpg",
       "sha256": "a27f26421d43f4cbef990c3ac433f06508e67b21b7cc1d8bf2a5431334dc3211"
+    },
+    {
+      "available": true,
+      "bytes": 59224,
+      "filename": "tenkomon.jpg",
+      "sha256": "cddcb2fb309afe1277ca210b99caa37b0effd7404133c15cbab76b831d1f77dd"
     },
     {
       "available": true,
@@ -8432,6 +8498,12 @@
     },
     {
       "available": true,
+      "bytes": 54048,
+      "filename": "vipermon.jpg",
+      "sha256": "69a3459018295edc994ae200e73f327b302a48efcfba8dfd5925a409082941af"
+    },
+    {
+      "available": true,
       "bytes": 40246,
       "filename": "viximon.jpg",
       "sha256": "99f927d9968fdd6c4b4b28a6f5c113176f990bd67be5c619bc262732d34ccbea"
@@ -8735,6 +8807,12 @@
       "bytes": 33559,
       "filename": "yukimibotamon.jpg",
       "sha256": "c1f321499186be3ee8db29a0d1ed250d75d18633d1a20cc7cb4453886289ddae"
+    },
+    {
+      "available": true,
+      "bytes": 76176,
+      "filename": "yukinamon.jpg",
+      "sha256": "e3496575cb342074fa55134fd69300d07fef109dfded76e75d65d346249a3079"
     },
     {
       "available": true,

@@ -632,6 +632,26 @@
       "antibody": false,
       "appmon_id": null,
       "attacks": [
+        "Ignite Ambrosia",
+        "Bloody Maenad"
+      ],
+      "attribute": "Virus",
+      "description": "A Food Digimon born from the data of \"the fruit of the gods\" as described in Greek mythology. It wields a staff called Thyrsus and possesses the ability to bring forth trees that bear a mysterious fruit. Because many Digimon are drawn in by the scent of this fruit, Ambromon naturally attracts Digimon wherever it goes. Although sometimes targeted as prey due to being mistaken for the Rookie-level Pomumon, it usually overpowers aggressors with high combat ability befitting an Ultimate-level Digimon.\nIts special moves include Ignite Ambrosia, where it throws explosive fruit produced from its palms, and a blood-red beam of light emitted from Thyrsus via Bloody Maenad.",
+      "id": "ambromon:0",
+      "image": "ambromon.jpg",
+      "kind": "Digimon",
+      "level": "Ultimate",
+      "name": "Ambromon",
+      "normalizedName": "ambromon",
+      "selectorLabel": "Ambromon",
+      "source_url": "https://digimon.net/reference_en/detail.php?directory_name=ambromon",
+      "type": "Food",
+      "variantIndex": 0
+    },
+    {
+      "antibody": false,
+      "appmon_id": null,
+      "attacks": [
         "Frozen Crystal",
         "Aqua Blade",
         "Thunder Break",
@@ -4196,6 +4216,25 @@
       "antibody": false,
       "appmon_id": null,
       "attacks": [
+        "Melanos Feather"
+      ],
+      "attribute": "Virus",
+      "description": "A clever and chattery Bird Digimon. It collects scraps to build its nest and has an aptitude for making simple tools and traps. Found in a variety of different habitats, the species has developed a unique information network. Anything one individual learns is soon known by all other Cawcamon. Among this silver-tongued species are many exceptionally devious members who spread lies to goad Digimon to fight amongst themselves or curry favor with strong Digimon.\nIts special move is Melanos Feather, where it hardens its feathers and shoots them like black daggers.",
+      "id": "cawcamon:0",
+      "image": "cawcamon.jpg",
+      "kind": "Digimon",
+      "level": "Rookie",
+      "name": "Cawcamon",
+      "normalizedName": "cawcamon",
+      "selectorLabel": "Cawcamon",
+      "source_url": "https://digimon.net/reference_en/detail.php?directory_name=cawcamon",
+      "type": "Bird",
+      "variantIndex": 0
+    },
+    {
+      "antibody": false,
+      "appmon_id": null,
+      "attacks": [
         "Matrimonial Strike",
         "Noble Family Arts",
         "Prism Date Break"
@@ -5212,6 +5251,26 @@
       "selectorLabel": "Coronamon",
       "source_url": null,
       "type": "Beast",
+      "variantIndex": 0
+    },
+    {
+      "antibody": false,
+      "appmon_id": null,
+      "attacks": [
+        "Barrage Keros",
+        "Icarus Fall"
+      ],
+      "attribute": "Virus",
+      "description": "A Bird Digimon whose wings appear to be made of hardened wax. The special wax secreted from its feathers forms a coating over its wings, allowing the Digimon to deliver precise slashes and fly at high speeds. It also sets several wax duplicates of itself throughout its territory, which serve both to intimidate weaker Digimon and as traps that explode when an attacking foe steps too close. However, as the wax coating is weak against high temperatures, heat is a major vulnerability. Losing this coating lays bare its stunted wings, crippling its capacity for flight.\nAfter spitting out wax projectiles that restrict the enemy's movement with Barrage Keros, it swoops in to unleash Icarus Fall, slicing its prey to shreds with its wings.",
+      "id": "corvusmon:0",
+      "image": "corvusmon.jpg",
+      "kind": "Digimon",
+      "level": "Champion",
+      "name": "Corvusmon",
+      "normalizedName": "corvusmon",
+      "selectorLabel": "Corvusmon",
+      "source_url": "https://digimon.net/reference_en/detail.php?directory_name=corvusmon",
+      "type": "Bird",
       "variantIndex": 0
     },
     {
@@ -9904,6 +9963,26 @@
       "selectorLabel": "Gekomon",
       "source_url": null,
       "type": "Amphibian",
+      "variantIndex": 0
+    },
+    {
+      "antibody": false,
+      "appmon_id": null,
+      "attacks": [
+        "Prismatic Shot",
+        "Sparkle Barrier"
+      ],
+      "attribute": "Vaccine",
+      "description": "A Digimon born from the data of gemstone items that appear in works of fantasy. Each of its gems contains a mixture of data from the materials it was composed of, with the total amount of data this Digimon possesses far outsizing its small body.The color-changing gems on Gemmon's forehead and body serve as something of an integrated circuit and store various data, including that of its experiences. This accumulated data influences its Digivolution, which is heralded by an unusual characteristic—the color of its gems gradually spreading across its entire body.\nExtremely curious by nature, it leads something of a perilous lifestyle, and will obliviously follow objects of interest or even casually set foot into dangerous territory. Although its stored data affords it the potential to Digivolve into a variety of Digimon, Gemmon has poor combat ability in its current state. Often hunted by other Digimon seeking the data it possesses, it will protect itself by refracting the light from its gems to completely disguise itself or vanish from view altogether.\nIts special moves are Prismatic Shot, in which it swings its tail to fire the energy stored in its gems, and Sparkle Barrier, which conjures a protective barrier as lustrous as gemstones.",
+      "id": "gemmon:0",
+      "image": "gemmon.jpg",
+      "kind": "Digimon",
+      "level": "Rookie",
+      "name": "Gemmon",
+      "normalizedName": "gemmon",
+      "selectorLabel": "Gemmon",
+      "source_url": "https://digimon.net/reference_en/detail.php?directory_name=gemmon",
+      "type": "Mythical Beast",
       "variantIndex": 0
     },
     {
@@ -14933,6 +15012,26 @@
       "antibody": false,
       "appmon_id": null,
       "attacks": [
+        "Cobra Head Hammer",
+        "Rubilizing Ray"
+      ],
+      "attribute": "Vaccine",
+      "description": "A Bird Dragon Digimon distinct for its red fur and crest, which shines with the luster of gemstones. Owing to its avian body and snake-headed tail, it's thought to have Digivolved by incorporating the data of the mythological basilisk. Although it possesses wings, it is incapable of flight and much more proficient at using its powerful legs to rapidly traverse the lands. There have been sightings of it running around while carrying another Digimon on its back as an act of goodwill. Its snake-headed tail has a mind of its own, giving Liskmon the unusual characteristic of having two minds sharing one body. Both personalities are mild-mannered, though the tail is typically sleepy and rarely useful.\nUpon finding itself in a combat situation, it will disorient its enemy using its speedy legs before unleashing a flurry of deadly attacks with its sharp beak and claws. Despite its mild-mannered nature, it is not a Digimon to be taken lightly. Its special moves are Cobra Head Hammer, in which it strikes with its muscular snake tail, and Rubilizing Ray, wherein the mouth of the main head blasts a heat ray that crystallizes any foes it hits.",
+      "id": "liskmon:0",
+      "image": "liskmon.jpg",
+      "kind": "Digimon",
+      "level": "Champion",
+      "name": "Liskmon",
+      "normalizedName": "liskmon",
+      "selectorLabel": "Liskmon",
+      "source_url": "https://digimon.net/reference_en/detail.php?directory_name=liskmon",
+      "type": "Bird Dragon",
+      "variantIndex": 0
+    },
+    {
+      "antibody": false,
+      "appmon_id": null,
+      "attacks": [
         "Bowling Storm",
         "Loader Morning Star"
       ],
@@ -19768,6 +19867,26 @@
       "antibody": false,
       "appmon_id": null,
       "attacks": [
+        "Argos Bind",
+        "Emmoni Spear"
+      ],
+      "attribute": "Virus",
+      "description": "A Bird Man Digimon clad in stately plumage and majestic armor. It serves as a defender of the Guardian Palace, an especially important sanctuary in the Digital World of Iliad. The eye-shaped pattern engraved onto Panoptemon's armor functions as a visual organ, leaving the Digimon with virtually no blind spots. Extremely cautious, when it spots an intruder, it lets out an ear-splitting screech as an intimidation tactic. Such natural tendencies make it well-suited for guard duty.\nArgos Bind fires beams of light from the eyes on the armor that restrict the target's movements for easy capture. Even if a foe manages to escape those bindings, nothing can elude the swift and relentless pursuit of the Emmoni Spear.",
+      "id": "panoptemon:0",
+      "image": "panoptemon.jpg",
+      "kind": "Digimon",
+      "level": "Ultimate",
+      "name": "Panoptemon",
+      "normalizedName": "panoptemon",
+      "selectorLabel": "Panoptemon",
+      "source_url": "https://digimon.net/reference_en/detail.php?directory_name=panoptemon",
+      "type": "Bird Man",
+      "variantIndex": 0
+    },
+    {
+      "antibody": false,
+      "appmon_id": null,
+      "attacks": [
         "Acid Bubbles"
       ],
       "attribute": null,
@@ -22106,6 +22225,27 @@
     },
     {
       "antibody": false,
+      "appmon_id": null,
+      "attacks": [
+        "Burn Ripper",
+        "Scarlet Smash",
+        "Blazing Bolide"
+      ],
+      "attribute": "Vaccine",
+      "description": "A Dragon Warrior Digimon that Digivolved after having assimilated the data of the fictional lizardman from various works of fantasy. It is recognizable by the red crystalline substance that covers its horn, claws, and other parts of its body.　This red crystalline substance carries heat and combusts when rubbed against itself. It can also be sharpened to attack or used as an armor coating to protect the body. Even when damaged, the substance can regenerate after its outer layer is cast off like shed skin. Notably, as Reptilimon's dominant arm is composed almost entirely of crystals, it can choose to sever its own arm in a manner akin to the self-amputation defense mechanism of lizards.　While aggressive, it also possesses great intellect and a noble spirit of sorts. As such, it has no time for opponents it deems unworthy. During combat, it manipulates its crystals into different shapes with which to unleash an array of attacks.\nIts special moves include Burn Ripper, which molds the crystals on its arm into a blade to inflict burning slashes, and Scarlet Smash, in which it forms a hammer from its arm crystals and delivers destructive swings. Lastly, it can use Blazing Bolide, a special move which launches a fireball generated by gathering the heat contained in its crystals.",
+      "id": "reptilimon:0",
+      "image": "reptilimon.jpg",
+      "kind": "Digimon",
+      "level": "Ultimate",
+      "name": "Reptilimon",
+      "normalizedName": "reptilimon",
+      "selectorLabel": "Reptilimon",
+      "source_url": "https://digimon.net/reference_en/detail.php?directory_name=reptilimon",
+      "type": "Dragon Warrior",
+      "variantIndex": 0
+    },
+    {
+      "antibody": false,
       "appmon_id": 14,
       "attacks": [
         "Rail Switch",
@@ -22506,6 +22646,27 @@
       "selectorLabel": "Rosemon: Burst Mode",
       "source_url": null,
       "type": "Pixie",
+      "variantIndex": 0
+    },
+    {
+      "antibody": false,
+      "appmon_id": null,
+      "attacks": [
+        "Burning Drive",
+        "Crimson Impale",
+        "Ratnaraj"
+      ],
+      "attribute": "Vaccine",
+      "description": "A Dragon Warrior Digimon clad in armor adorned with vivid rubies. Embodying the data of the mighty draconic races that appear in numerous works of fiction, it boasts strength while exuding elegance. Between its characteristically slender, dignified figure and scales that shine like gems, Rubeusdramon's sheer grace captivates those who lay eyes upon it. It is a fearsome warrior whose body holds a condensed mass of draconic energy within. Utilizing both the mobility its leg wings afford and its expert prowess with Dramon Blood, its ruby-edged halberd, Rubeusdramon takes the battlefield by storm. A noble character and a knight in all but name, its sheer compassion compels it to protect the weak, while its courage and zeal are such that it challenges adversaries stronger than itself without hesitation.\nIts special moves include Burning Drive, in which it delivers a flaming jump kick after accelerating with its leg wings, and Crimson Impale, wherein it fires off an intense heat beam from the tip of Dramon Blood. Finally, during Ratnaraj, its ultimate move, it transforms its crystals into a ruby-red dragon head that covers its entire body, then unleashes a deadly body slam.",
+      "id": "rubeusdramon:0",
+      "image": "rubeusdramon.jpg",
+      "kind": "Digimon",
+      "level": "Mega",
+      "name": "Rubeusdramon",
+      "normalizedName": "rubeusdramon",
+      "selectorLabel": "Rubeusdramon",
+      "source_url": "https://digimon.net/reference_en/detail.php?directory_name=rubeusdramon",
+      "type": "Dragon Warrior",
       "variantIndex": 0
     },
     {
@@ -23280,6 +23441,26 @@
       "selectorLabel": "Sekiryumon",
       "source_url": null,
       "type": "Beast Dragon",
+      "variantIndex": 0
+    },
+    {
+      "antibody": false,
+      "appmon_id": null,
+      "attacks": [
+        "Rending Ice Claws",
+        "Absolute Zero Shot"
+      ],
+      "attribute": "Virus",
+      "description": "A fox-like Beast Man Digimon clothed in peculiar garments. It makes its territory in snowy mountains or woodlands, and lives a quiet life of hunting. Those who dare to trespass upon its territory, regardless of their reasons, are ruthlessly chased down.\nHowever, since Sekkamon revels in the thrill of hunting prey strong enough to threaten its own life, it also cannot help but pursue any powerful-looking Digimon it catches sight of.Highly proficient at utilizing the terrain to seize the advantage in combat, it has a variety of tricks up its sleeve, such as laying traps and using a bow and arrow made of ice. Sekkamon has been known to defeat even Mega Digimon under the right conditions.\nIt uses its Rending Ice Claws special move to slash at an enemy's vitals with pinpoint accuracy, and its Absolute Zero Shot special move to fire an arrow that freezes its target on contact.",
+      "id": "sekkamon:0",
+      "image": "sekkamon.jpg",
+      "kind": "Digimon",
+      "level": "Ultimate",
+      "name": "Sekkamon",
+      "normalizedName": "sekkamon",
+      "selectorLabel": "Sekkamon",
+      "source_url": "https://digimon.net/reference_en/detail.php?directory_name=sekkamon",
+      "type": "Beast Man",
       "variantIndex": 0
     },
     {
@@ -24905,6 +25086,25 @@
       "antibody": false,
       "appmon_id": null,
       "attacks": [
+        "Purple Odous"
+      ],
+      "attribute": "Virus",
+      "description": "A Digimon that resembles a small, venomous snake. The body length varies drastically between individual specimens, with a longer body signifying a deadlier venom. The \"hood\" it appears to be wearing is actually part of its skin that it pulls over its head before sleeping. Thanks to the eye-like pattern on this hood, it appears to be awake even while sound asleep, making it unlikely to be targeted.\nSnakemon's special move is Purple Odous, where it sinks venomous fangs into its opponent. The bitten area becomes purple and develops a rash that causes excruciating pain.",
+      "id": "snakemon:0",
+      "image": "snakemon.jpg",
+      "kind": "Digimon",
+      "level": "Rookie",
+      "name": "Snakemon",
+      "normalizedName": "snakemon",
+      "selectorLabel": "Snakemon",
+      "source_url": "https://digimon.net/reference_en/detail.php?directory_name=snakemon",
+      "type": "Reptile",
+      "variantIndex": 0
+    },
+    {
+      "antibody": false,
+      "appmon_id": null,
+      "attacks": [
         "Ruin Laser",
         "Tooth Spear",
         "Fusionize"
@@ -26320,6 +26520,26 @@
       "selectorLabel": "Tengumon",
       "source_url": null,
       "type": "Bird Man",
+      "variantIndex": 0
+    },
+    {
+      "antibody": false,
+      "appmon_id": null,
+      "attacks": [
+        "Frost Fox Apparitions",
+        "Biting Winds"
+      ],
+      "attribute": "Virus",
+      "description": "A Bewitching Beast Digimon that dwells in the snowy, mountainous regions of the Digital World. Contrary to its fox-like appearance, it is more similar in nature to Ice-Snow Digimon such as Frigimon, since most of its body comprises snow data. A lone Digimon that never acts in packs, it is extremely vigilant and will kick up snow to mask its retreat when approached. As a result, only a handful of people have ever caught a clear glimpse of it. Tenkomon races about the snowy mountains so nimbly that it appears to be flying through the air. It gathers the energy of the cold air as it runs, storing it primarily in its tail and mantle of silken fur. In battle, it unleashes this stored energy and utilizes both its speed and ability to manipulate snow and ice to dominate its foes.That said, it is extraordinarily vulnerable to attacks imbued with fire or heat. Simply being in warmer regions causes its tail and mantle to shrink, weakening it as a result.\nIts special moves are Frost Fox Apparitions, in which it uses snow to conjure clones of itself, and Biting Winds, wherein it attacks by expelling chilling breath from its mouth.",
+      "id": "tenkomon:0",
+      "image": "tenkomon.jpg",
+      "kind": "Digimon",
+      "level": "Champion",
+      "name": "Tenkomon",
+      "normalizedName": "tenkomon",
+      "selectorLabel": "Tenkomon",
+      "source_url": "https://digimon.net/reference_en/detail.php?directory_name=tenkomon",
+      "type": "Mysterious Beast",
       "variantIndex": 0
     },
     {
@@ -27903,6 +28123,26 @@
     },
     {
       "antibody": false,
+      "appmon_id": null,
+      "attacks": [
+        "Grape Toxini",
+        "Hell Kynodontes"
+      ],
+      "attribute": "Virus",
+      "description": "A Reptile Digimon seemingly fused from the data of fruit and a snake. Found inhabiting jungle regions, Vipermon stockpiles deadly venom in the fruit-like organs around its neck. When low on this noxious fluid, it camouflages itself among the trees to bide its time as more is produced.\nUsing its long body and tail as a rope, Vipermon darts nimbly through the canopy to chase down its prey. The Grape Toxini ability launches venom sacs at its victim to disperse a toxic miasma on impact that cuts off any path of escape. It then bites its cornered quarry with the Hell Kynodontes special move, injecting potent venom from its sharp fangs.",
+      "id": "vipermon:0",
+      "image": "vipermon.jpg",
+      "kind": "Digimon",
+      "level": "Champion",
+      "name": "Vipermon",
+      "normalizedName": "vipermon",
+      "selectorLabel": "Vipermon",
+      "source_url": "https://digimon.net/reference_en/detail.php?directory_name=vipermon",
+      "type": "Reptile",
+      "variantIndex": 0
+    },
+    {
+      "antibody": false,
       "appmon_id": 64,
       "attacks": [
         "Purple Gust",
@@ -29056,6 +29296,27 @@
       "selectorLabel": "YukimiBotamon",
       "source_url": null,
       "type": "Slime",
+      "variantIndex": 0
+    },
+    {
+      "antibody": false,
+      "appmon_id": null,
+      "attacks": [
+        "Ice Beast Caricatures",
+        "Pale Death",
+        "Silver Petal Dance"
+      ],
+      "attribute": "Virus",
+      "description": "An Ice-Snow Digimon with the appearance of a beautiful and bewitching woman, it is perpetually veiled in a chilling air that can freeze through to the very DigiCore. It bears a striking resemblance to the yuki-onna of Japanese folklore, whose data is thought to have greatly influenced its visage.Highly capricious, Yukinamon sometimes shelters Digimon that have wandered into its territory, only to later toy with and destroy them. Its fickle nature is as treacherously unpredictable as the climate of the snowy mountains it claims as its territory.\nIt has mastery over mysterious ice magic and usually wreathes itself with a fox spirit formed of cold air. Yukinamon wields this spirit in combat, and will transform it into an owl, deer, bear or other animal depending on the situation.While not physically powerful, Yukinamon's capabilities are on par with those of other Mega Digimon. It uses its mysterious magic to perform a variety of attacks, such as when brandishing its nails of ice as if they were blades.\nIts special moves include Ice Beast Caricatures, in which its spirit familiar performs a flurry of attacks, and Pale Death, wherein it uses its palms to guide its chilling breath and freeze enemies and their surroundings alike. Lastly, during Silver Petal Dance, it transforms its nails of ice into blades, before slashing at the enemy in a graceful, dance-like display.",
+      "id": "yukinamon:0",
+      "image": "yukinamon.jpg",
+      "kind": "Digimon",
+      "level": "Mega",
+      "name": "Yukinamon",
+      "normalizedName": "yukinamon",
+      "selectorLabel": "Yukinamon",
+      "source_url": "https://digimon.net/reference_en/detail.php?directory_name=yukinamon",
+      "type": "Ice-Snow",
       "variantIndex": 0
     },
     {
