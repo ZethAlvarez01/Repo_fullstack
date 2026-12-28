@@ -100,7 +100,7 @@ body { background: var(--color-paper); }
 .welcome h1 { max-width: 30ch; font-size: var(--text-display); line-height: 1.08; }
 .welcome p { color: var(--color-muted); }
 .welcome .demo { margin-top: calc(var(--space-xs) * -1); font-size: var(--text-sm); }
-.welcome .asleep {
+.welcome .unavailable {
   padding: var(--space-sm) var(--space-md);
   border: var(--rule-hair) solid var(--color-error);
   border-radius: var(--radius-input);

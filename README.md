@@ -55,16 +55,42 @@ Antes de publicar, confirma que `backend/.env`, `backend/.venv/` y `frontend/nod
 
 ## Asistente DataOps (RAG)
 
-La página `/rag/` del portafolio ([`frontend/rag/`](frontend/rag/index.html), [`frontend/src/features/rag/`](frontend/src/features/rag/RagApp.vue)) usa el RAG de DataOps, que vive en su propio proyecto (`Desktop\RAG proyect`) y corre en la misma computadora que Zeth IA:
+La [demo del portafolio](https://zethalvarezh.com/rag/) funciona en Cloudflare. El [chat Vue](frontend/src/features/rag/RagApp.vue) envía la pregunta y como máximo los últimos seis mensajes. El [Worker](nexo-worker/src/rag.js) devuelve `{ answer, sources }`. No guarda la conversación.
 
 ```text
-navegador ──► zethalvarezh.com/api/rag            (nexo-worker, src/rag.js)
-          ──► nexo-api.zethalvarezh.com/rag/*     (mismo túnel y misma llave de Cloudflare Access que Zeth IA)
-          ──► FastAPI en 127.0.0.1:8100           (tarea programada "DataOps RAG - API")
-          ──► PostgreSQL + pgvector (Docker) y Ollama (nemotron-3.5-bolt:e4b + embeddinggemma)
+Cloudflare Pages /rag/  →  nexo-worker /api/rag
+                            ├─ Workers AI (EmbeddingGemma 2) → Vectorize → Gemma 4
+                            └─ D1 (pedidos, productos y ventas)
 ```
 
-- **Túnel:** `%USERPROFILE%\.cloudflared\config.yml` tiene una regla `path: ^/rag(/|$)` hacia `http://localhost:8100` antes de la regla de Ollama. Después de cambiarla hay que reiniciar la tarea "Nexo - tunel Cloudflare" (y revisar que no quede un `cloudflared.exe` viejo corriendo).
-- **API:** la arranca `scripts\start-api.ps1` del proyecto del RAG al iniciar sesión; logs en `logs\api.log` de ese proyecto. `GET /rag/ready` revisa la base de datos y los modelos.
-- **Estado:** `GET /api/rag/status` responde `{ "online": true | false }`. Sin la compu no hay respaldo en la nube (las respuestas dependen de su base de datos): el chat muestra "Dormido".
-- **Modelo:** usa el mismo Nemotron que Zeth IA porque la GPU (8 GB) solo tiene espacio para un modelo cargado.
+- **Documentación.** [Cinco guías ficticias](nexo-worker/dataops/docs) generan 20 fragmentos de 768 dimensiones. Se consultan seis coincidencias con sus textos y se comprueban los identificadores de las fuentes citadas. Cuando faltan evidencias se devuelve una respuesta sin fuentes.
+- **Pedidos y ventas.** D1 contiene los pedidos 1001 a 1003, seis productos y 797 ventas de diciembre de 2025 a noviembre de 2026. El código resuelve los pedidos y periodos habituales. Gemma puede elegir herramientas para consultas de ventas más complejas. Las consultas SQL están predefinidas, usan parámetros y son de lectura. Los precios se guardan en centavos de MXN.
+- **Estado.** `GET /api/rag/status` comprueba las tablas, el índice y la configuración de IA sin consumir inferencias. Una cuota de IA agotada o un fallo del modelo pueden afectar las preguntas que necesitan inferencia aunque el estado sea positivo. Las consultas directas a D1 siguen siendo independientes.
+- **Versión local.** El proyecto separado `Desktop\RAG proyect` conserva FastAPI, PostgreSQL con pgvector y Ollama. La demo no se conecta a la computadora. Las dos copias de los datos son independientes y no se sincronizan. Zeth IA en `/api/nexo` sigue usando su configuración de túnel y respaldo.
+
+### Desarrollo y despliegue
+
+Desde `nexo-worker` con Node.js 24 y una sesión de Wrangler en la cuenta del portafolio.
+
+```sh
+npm ci
+npm test
+npx wrangler d1 migrations apply dataops-rag --local
+npm run dev
+```
+
+Las pruebas automatizadas usan SQLite en memoria y dobles de IA y búsqueda. En `wrangler dev` D1 es local, pero Vectorize y Workers AI son remotos y consumen cuota. El proxy de Vite apunta a la demo publicada.
+
+```sh
+# Aplicar las migraciones pendientes cuando cambie D1.
+npx wrangler d1 migrations apply dataops-rag --remote
+
+# Regenerar los vectores al cambiar las guías. No se publican rutas de escritura.
+npm run rag:index
+npx wrangler vectorize info dataops-rag-v1
+
+# Publicar el Worker una vez que Vectorize haya procesado la mutación.
+npm run deploy
+```
+
+La indexación hace `upsert` con IDs por archivo y posición. Si se eliminan o renombran guías, o disminuye el número de fragmentos, retirar los IDs obsoletos del índice antes de publicar. Si cambia el modelo de embeddings, crear y poblar otro índice compatible antes de cambiar el binding. La página se compila con `npm run build` desde `frontend` y Cloudflare Pages publica los cambios de `main`.

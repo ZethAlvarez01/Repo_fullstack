@@ -2,8 +2,7 @@
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { ArrowLeft } from '@lucide/vue'
 
-// El RAG corre en la compu de Zeth (FastAPI + PostgreSQL/pgvector + Ollama). Un Worker de
-// Cloudflare lo publica en /api/rag a través del mismo túnel que usa Zeth IA.
+// El Worker consulta D1 y Vectorize desde el mismo dominio que el portafolio.
 const API = '/api/rag'
 const MAX_QUESTION = 1000
 const HISTORY_SENT = 6 // la API no guarda estado: se le mandan los últimos mensajes
@@ -21,7 +20,7 @@ const suggestions = [
   '¿Qué hago si PostgreSQL rechaza conexiones?',
   '¿Cuándo se escala un incidente crítico?',
   '¿Cuál es el estado del pedido 1003 y qué se debe hacer?',
-  '¿Bajaron las ventas de marzo respecto a febrero? ¿Qué debo hacer?',
+  '¿Bajaron las ventas de marzo respecto a febrero de 2026? ¿Qué debo hacer?',
   '¿Cuál fue el producto más vendido en el primer trimestre de 2026?',
 ]
 
@@ -35,7 +34,7 @@ const log = ref<HTMLElement>()
 const input = ref<HTMLTextAreaElement>()
 
 const statusLabel = computed(() =>
-  online.value === undefined ? 'Conectando' : online.value ? 'En línea' : 'Dormido')
+  online.value === undefined ? 'Conectando' : online.value ? 'En línea' : 'No disponible')
 const statusState = computed(() =>
   online.value === undefined ? undefined : online.value ? 'ok' : 'down')
 
@@ -44,9 +43,9 @@ onMounted(async () => {
   try {
     const res = await fetch(`${API}/status`)
     const data = res.ok ? await res.json() : {}
-    online.value = data.online === true
+    if (online.value === undefined) online.value = data.online === true
   } catch {
-    online.value = false
+    if (online.value === undefined) online.value = false
   }
 })
 
@@ -94,7 +93,7 @@ async function ask(text: string) {
     const data = await res.json().catch(() => ({}))
 
     if (!res.ok || typeof data.answer !== 'string') {
-      if (data.sleeping) online.value = false
+      if (res.status >= 500) online.value = false
       messages.value.push({ role: 'bot', text: data.error ?? 'No se pudo procesar la pregunta. Inténtalo de nuevo.', error: true })
       return
     }
@@ -104,6 +103,7 @@ async function ask(text: string) {
     messages.value.push({ role: 'bot', text: data.answer, sources: data.sources ?? [], meta: `${seconds} s` })
     history.push({ role: 'user', content: question }, { role: 'assistant', content: data.answer })
   } catch {
+    online.value = false
     messages.value.push({ role: 'bot', text: 'Se perdió la conexión. Revisa tu internet e inténtalo de nuevo.', error: true })
   } finally {
     clearTimeout(slowTimer)
@@ -132,9 +132,9 @@ function onEnter(event: KeyboardEvent) {
       <section v-if="!messages.length" class="welcome" aria-labelledby="welcome-title">
         <h1 id="welcome-title">Pregunta a la documentación</h1>
         <p>PostgreSQL, incidentes, pipelines ETL, pedidos y ventas. Cada respuesta cita su fuente.</p>
-        <p class="demo">Es una demo: la documentación, los pedidos y las ventas pertenecen a un equipo de DataOps ficticio.</p>
-        <p v-if="online === false" class="asleep">
-          El asistente está dormido 😴 La computadora donde corre está apagada, así que por ahora no podrá responder.
+        <p class="demo">Los datos son ficticios. Puedes consultar los pedidos 1001 a 1003 y las ventas de diciembre de 2025 a noviembre de 2026.</p>
+        <p v-if="online === false" class="unavailable">
+          No se pudo verificar la conexión con el asistente. Intenta de nuevo en unos minutos.
         </p>
         <ul class="suggestions">
           <li v-for="s in suggestions" :key="s"><button type="button" :disabled="busy" @click="ask(s)">{{ s }}</button></li>
@@ -156,7 +156,7 @@ function onEnter(event: KeyboardEvent) {
         <div class="avatar" aria-hidden="true">D</div>
         <div class="msg-body">
           <div class="bubble">
-            {{ slow ? 'Despertando el modelo, la primera respuesta tarda un poco' : 'Buscando en la documentación' }}
+            {{ slow ? 'Preparando la respuesta' : 'Consultando las fuentes' }}
             <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
           </div>
         </div>
@@ -170,8 +170,7 @@ function onEnter(event: KeyboardEvent) {
         <button class="send" type="submit" :disabled="busy || !draft.trim()" :aria-busy="busy">Preguntar</button>
       </div>
       <p class="hint">
-        Corre en la computadora de Zeth: EmbeddingGemma y PostgreSQL + pgvector para buscar, Nemotron para responder.
-        Puede equivocarse.
+        Funciona en Cloudflare con Workers AI, Vectorize y D1. El asistente puede equivocarse. Revisa las fuentes.
       </p>
     </form>
   </div>

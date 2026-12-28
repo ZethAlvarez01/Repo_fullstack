@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "test": "node --test",
+    "rag:index": "node dataops/index-docs.js",
     "logs": "wrangler tail"
   },
   "devDependencies": {

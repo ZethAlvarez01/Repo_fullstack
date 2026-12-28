@@ -9,7 +9,7 @@ export default defineConfig({
     proxy: {
       // Zeth IA usa el Worker publicado; va antes que '/api' para que no lo atrape el backend local.
       '/api/nexo': { target: 'https://zethalvarezh.com', changeOrigin: true },
-      // El RAG de DataOps también pasa por ese Worker (y de ahí al túnel hacia esta compu).
+      // La demo DataOps usa D1, Vectorize y Workers AI en el mismo Worker.
       '/api/rag': { target: 'https://zethalvarezh.com', changeOrigin: true },
       '/api': 'http://127.0.0.1:8000',
     },

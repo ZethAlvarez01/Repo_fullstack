@@ -47,7 +47,7 @@ const projects = [
     summary: 'RAG sobre documentación, pedidos y ventas',
     description: 'Responde con la documentación de un equipo de DataOps y cita sus fuentes. Consulta pedidos por número y elige herramientas SQL de solo lectura para las ventas.',
     goal: 'Responder solo con información respaldada y decir cuando la documentación no lo cubre.',
-    tools: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Ollama', 'Cloudflare Workers'],
+    tools: ['Cloudflare Workers', 'D1', 'Vectorize', 'Workers AI', 'Gemma 4'],
   },
   {
     name: 'F1 Race Tracker', category: 'Datos', image: f1, url: '/f1/',

@@ -1,83 +1,70 @@
-// RAG de DataOps: puente entre la página /rag/ del portafolio y la API del RAG en la compu de Zeth.
-//
-//   navegador ──► zethalvarezh.com/api/rag (este Worker)
-//             ──► nexo-api.zethalvarezh.com/rag/* (mismo túnel y misma llave de Access que Zeth IA)
-//             ──► FastAPI en 127.0.0.1:8100 ──► PostgreSQL + pgvector (Docker) y Ollama
-//
-// Rutas:
-//   POST /api/rag          { question, history?: [{ role: "user" | "assistant", content }] }
-//                          → { answer, sources }
-//   GET  /api/rag/status   → { online: true | false }
-//
-// A diferencia de Zeth IA, no hay respaldo en la nube: las respuestas salen de la base de datos de la
-// compu (documentos indexados, pedidos y ventas). Si está apagada, el chat muestra "dormido".
+// Asistente DataOps. Esta ruta usa exclusivamente los bindings de Cloudflare.
+import { guardPost, json } from './http.js';
+import { answerDocs, greeting, normalize, standalone } from './rag/chat.js';
+import { answerOrders, followUpIds, orderIds } from './rag/orders.js';
+import { answerSales } from './rag/sales.js';
+import { DIMENSIONS } from './rag/embedding.js';
 
-import { accessHeaders, guardPost, json } from './http.js';
-
-const MAX_QUESTION_CHARS = 1000; // igual que la API del RAG
-const MAX_HISTORY = 6; // mensajes anteriores que se reenvían (la API acepta hasta 10)
-const MAX_HISTORY_CHARS = 4000; // por mensaje, igual que la API
-const RAG_TIMEOUT_MS = 90_000; // Cloudflare corta en 100 s; cargar el modelo en memoria tarda
-
-const SLEEPING_MESSAGE =
-  'El asistente de DataOps está dormido 😴 La computadora donde corre está apagada. Inténtalo más tarde.';
+const MAX_QUESTION_CHARS = 1000;
+const MAX_HISTORY = 6;
+const MAX_HISTORY_CHARS = 4000;
 
 export async function handleRagStatus(env, cors) {
-  return json({ online: await isRagOnline(env) }, 200, cors);
+  let online = false;
+  try {
+    // Comprobar datos e índice sin gastar inferencias en cada visita.
+    const [db, index] = await Promise.all([
+      env.RAG_DB.prepare(`SELECT EXISTS(SELECT 1 FROM orders) AND EXISTS(SELECT 1 FROM products)
+                         AND EXISTS(SELECT 1 FROM sales) AS ready`).first(),
+      env.RAG_INDEX.describe(),
+    ]);
+    online = Boolean(db?.ready && index.vectorCount > 0 && index.dimensions === DIMENSIONS && env.AI && env.MODEL_CLOUD);
+  } catch (err) {
+    console.error('RAG: error de disponibilidad', err.name);
+  }
+  return json({ online }, 200, cors);
 }
 
 export async function handleRagAsk(request, env, cors) {
   const denied = await guardPost(request, env, cors, 'rag');
   if (denied) return denied;
-
+  if (Number(request.headers.get('Content-Length')) > 128 * 1024) {
+    return json({ error: 'El mensaje es demasiado grande.' }, 413, cors);
+  }
   let body;
   try {
     body = await request.json();
   } catch {
     return json({ error: 'El cuerpo debe ser JSON.' }, 400, cors);
   }
-
   const result = validateAsk(body);
   if (result.error) return json({ error: result.error }, 400, cors);
-
-  let res;
   try {
-    res = await fetch(`${env.RAG_URL}/ask`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...accessHeaders(env) },
-      body: JSON.stringify(result.payload),
-      signal: AbortSignal.timeout(RAG_TIMEOUT_MS),
-    });
+    const answer = await ask(env, result.payload);
+    return json(answer, 200, cors);
   } catch (err) {
-    if (err?.name === 'TimeoutError') {
-      return json({ error: 'La respuesta tardó demasiado. Inténtalo de nuevo.' }, 504, cors);
-    }
-    console.error('No se pudo contactar al RAG:', err);
-    return json({ error: SLEEPING_MESSAGE, sleeping: true }, 503, cors);
+    console.error('RAG: error de consulta', err.name, err.code ?? err.status ?? '');
+    return json({ error: 'No pude consultar el asistente en este momento. Intenta de nuevo en unos minutos.' }, 503, cors);
   }
+}
 
-  const data = await readJson(res);
+const localDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Mexico_City' });
 
-  if (res.ok && typeof data?.answer === 'string') {
-    const sources = Array.isArray(data.sources) ? data.sources.filter((s) => typeof s === 'string') : [];
-    return json({ answer: data.answer, sources }, 200, cors);
-  }
+export async function ask(env, { question, history }, today = localDate.format(new Date())) {
+  const hello = greeting(question);
+  if (hello) return { answer: hello, sources: [] };
+  let ids = orderIds(question);
+  if (!ids.length) ids = followUpIds(question, history);
+  if (ids.length) return answerOrders(env.RAG_DB, ids, today);
 
-  // La API respondió con su propio error (JSON con "detail"): PostgreSQL u Ollama caídos (503),
-  // pregunta inválida (422) o un error interno (500). Sus mensajes ya son aptos para el usuario.
-  if (typeof data?.detail === 'string') {
-    return json({ error: data.detail }, res.status === 422 ? 400 : res.status, cors);
+  const query = await standalone(env, question, history);
+  ids = orderIds(query);
+  if (ids.length) return answerOrders(env.RAG_DB, ids, today);
+  if (/\b(mi pedido|mi orden|rastrea\w* (?:el|un) pedido|estado del pedido)\b/.test(normalize(query))) {
+    return { answer: '¿Cuál es el número de pedido que quieres consultar?', sources: [] };
   }
-  if (res.status === 422) {
-    return json({ error: `Escribe una pregunta de hasta ${MAX_QUESTION_CHARS} caracteres.` }, 400, cors);
-  }
-
-  // 530 = túnel apagado; 502/503/504 = el túnel está arriba pero la API no responde.
-  // Otro código (401/403) casi siempre es la llave de Cloudflare Access mal puesta.
-  if (![502, 503, 504, 530].includes(res.status)) {
-    console.error(`El RAG respondió ${res.status}`);
-  }
-  return json({ error: SLEEPING_MESSAGE, sleeping: true }, 503, cors);
+  const sales = await answerSales(env, query, today);
+  return sales ?? answerDocs(env, query);
 }
 
 function validateAsk(body) {
@@ -99,23 +86,4 @@ function validateAsk(body) {
   }
 
   return { payload: { question, history } };
-}
-
-async function readJson(res) {
-  const type = res.headers.get('Content-Type') ?? '';
-  if (!type.includes('application/json')) return null;
-  return res.json().catch(() => null);
-}
-
-// "En línea" solo si la API responde y tiene listas la base de datos y los modelos.
-async function isRagOnline(env) {
-  try {
-    const res = await fetch(`${env.RAG_URL}/ready`, {
-      headers: accessHeaders(env),
-      signal: AbortSignal.timeout(5000),
-    });
-    return res.ok;
-  } catch {
-    return false;
-  }
 }

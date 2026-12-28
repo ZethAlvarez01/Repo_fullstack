@@ -12,8 +12,6 @@
 
   "vars": {
     "OLLAMA_URL": "https://nexo-api.zethalvarezh.com",
-    // API del RAG de DataOps: mismo túnel, la regla "path: ^/rag" de cloudflared la manda al puerto 8100.
-    "RAG_URL": "https://nexo-api.zethalvarezh.com/rag",
     "MODEL": "nemotron-3.5-bolt:e4b",
     "ALLOWED_ORIGINS": "https://zethalvarezh.com,https://www.zethalvarezh.com,http://localhost:5173",
 
@@ -24,7 +22,19 @@
   },
 
   // Acceso a los modelos de Cloudflare Workers AI (env.AI).
-  "ai": { "binding": "AI" },
+  "ai": { "binding": "AI", "remote": true },
+
+  // Asistente DataOps. El túnel de Ollama solo se usa para Zeth IA.
+  "d1_databases": [
+    {
+      "binding": "RAG_DB",
+      "database_name": "dataops-rag",
+      "database_id": "5164d37c-4022-403b-9906-0094da34373c"
+    }
+  ],
+  "vectorize": [
+    { "binding": "RAG_INDEX", "index_name": "dataops-rag-v1", "remote": true }
+  ],
 
   // Máximo 10 mensajes por minuto por IP (por separado para Zeth IA y para el RAG).
   "ratelimits": [
